@@ -70,6 +70,17 @@
             border-color: var(--primary); background: #f0fdfa; color: var(--primary-dark);
         }
 
+        /* Subscription Lock Overlay */
+        #expiredScreen {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.92); z-index: 9999;
+            justify-content: center; align-items: center; padding: 20px;
+        }
+        .expired-card {
+            background: white; max-width: 440px; width: 100%; border-radius: 16px;
+            padding: 30px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
         #mainApp { display: none; }
         .navbar {
             background: var(--primary); color: white; padding: 14px 20px;
@@ -78,6 +89,10 @@
         }
         .navbar h1 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .clinic-code-tag { background: rgba(0,0,0,0.25); padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; }
+        .sub-badge {
+            background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
+            padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;
+        }
         .live-dot { height: 10px; width: 10px; background-color: #4ade80; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #4ade80; }
         
         .user-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -236,7 +251,24 @@
 </head>
 <body>
 
-    <!-- ==================== ١. شاشەیا چوونا ژۆر (Firebase Auth Login) ==================== -->
+    <!-- ==================== شاشەیا ب دوماهیکهاتنا مۆلەتێ (Subscription Lock) ==================== -->
+    <div id="expiredScreen">
+        <div class="expired-card">
+            <div style="font-size: 3.5rem; margin-bottom: 10px;">⏳</div>
+            <h2 style="color: var(--danger); margin: 0 0 10px 0;" data-i18n="expTitle">مۆلەتا بکارئینانا سیستەمی ب دوماهیک هات</h2>
+            <p style="color: #475569; font-size: 0.95rem; line-height: 1.6;" data-i18n="expDesc">
+                هەمی داتایێن کلینیکا تە د پاراستی نە ل سەر سێرڤەری. بۆ نووکرنا ئابوونا سالانە و کارپێکرنا دووبارە، پەیوەندیێ ب پشتەڤانیا تەکنیکی بکە:
+            </p>
+            <div style="background:#f1f5f9; padding:10px; border-radius:8px; margin:15px 0; font-weight:bold; color:var(--primary-dark);" id="expClinicLabel">-</div>
+            <!-- ل جهێ 9647500000000 ژمارا خۆ یا واتسئەپێ بنڤیسە -->
+            <a href="https://wa.me/9647503981661?text=سلاڤ، مە دڤێت ئابوونا سیستەمێ کلینیکێ نوو بکەین." target="_blank" class="btn btn-whatsapp" style="width:100%; padding:12px; font-size:1rem; text-decoration:none; margin-bottom:10px;" data-i18n="expContactBtn">
+                💬 پەیوەندی ب رێکا واتسئەپێ
+            </a>
+            <button onclick="handleLogout()" class="btn btn-cancel" data-i18n="logoutBtn">🚪 دەرکەفتن</button>
+        </div>
+    </div>
+
+    <!-- ==================== ١. شاشەیا چوونا ژۆر (Login) ==================== -->
     <div id="loginScreen">
         <div class="login-card">
             <div class="lang-bar">
@@ -268,19 +300,19 @@
             </form>
 
             <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 0.82rem; color: #64748b;" data-i18n="newClinicNote">
-                بۆ کلینیکا نوو: ناڤەکێ نوو بنڤیسە و پاسوۆردێ (112233) بنڤیسە دا کلینیکا تە لسەر سێرڤەری بهێتە تۆمارکرن.
+                بۆ کلینیکا نوو: ناڤەکێ نوو بنڤیسە و پاسوۆردێ (112233) بنڤیسە دا ١٤ ڕۆژێن تاقیکرنێ بۆ تە ڤەبن.
             </div>
         </div>
     </div>
 
-    <!-- ==================== تۆمارکرنا کلینیکا نوو (First-Time Server Registration) ==================== -->
+    <!-- ==================== تۆمارکرنا کلینیکا نوو ==================== -->
     <div id="firstSetupModal" class="modal-overlay">
         <div class="modal-box" style="max-width: 450px;">
             <div class="modal-header">
                 <h2 style="margin:0; color:var(--primary); font-size:1.15rem;" data-i18n="firstSetupTitle">🛡️ تۆمارکرن و پاراستنا کلینیکا نوو</h2>
             </div>
             <p style="font-size:0.9rem; color:#475569; margin-top:0;" data-i18n="firstSetupDesc">
-                ئەڤ ناڤێ کلینیکێ یێ نوویە! پاسوۆردێن تایبەت (ب کێمی ٦ ژمارە) بۆ سکرتێر و نوژداری دابنێ دا لسەر سێرڤەرێ گۆگلی بهێنە قوفلکرن:
+                ئەڤ ناڤێ کلینیکێ یێ نوویە! پاسوۆردێن تایبەت (ب کێمی ٦ ژمارە) بۆ سکرتێر و نوژداری دابنێ (١٤ ڕۆژێن تاقیکرنێ ب خۆکاری دێ چالاک بن):
             </p>
             <div id="setupError" class="login-error"></div>
             <form onsubmit="registerNewClinicOnServer(event)">
@@ -303,7 +335,7 @@
         </div>
     </div>
 
-    <!-- ==================== رێکخستنا ناڤێ کلینیکێ و گۆهۆڕینا پاسوۆردێ خۆ ==================== -->
+    <!-- ==================== رێکخستنا ناڤێ کلینیکێ و گۆهۆڕینا پاسوۆردی ==================== -->
     <div id="clinicSettingsModal" class="modal-overlay" onclick="if(event.target === this) closeClinicSettings()">
         <div class="modal-box" style="max-width: 460px;">
             <div class="modal-header">
@@ -335,6 +367,7 @@
                 <span class="live-dot"></span> 
                 <span>🏥 <span id="headerClinicName">Clinic</span></span>
                 <span class="clinic-code-tag" id="headerClinicCode">-</span>
+                <span class="sub-badge" id="headerExpiryTag" title="بەروارێ مۆلەتێ">📅 -</span>
             </h1>
             <div class="user-controls">
                 <div class="doc-switcher" id="doctorViewSwitcher">
@@ -530,7 +563,7 @@
         <div id="printContent"></div>
     </div>
 
-    <!-- Firebase SDKs (Database + Auth) -->
+    <!-- Firebase SDKs -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getDatabase, ref, set, push, onValue, update, remove, off } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
@@ -566,9 +599,12 @@
                 clinicIdPlaceholder: "بۆ نموونە: د.ئازاد",
                 passLabel: "پاسوۆرد (ب کێمی ٦ ژمارە):",
                 loginBtn: "🔓 چوونا ژۆر (Login)",
-                newClinicNote: "بۆ کلینیکا نوو: ناڤەکێ نوو بنڤیسە و پاسوۆردێ (112233) بنڤیسە دا کلینیکا تە لسەر سێرڤەری بهێتە تۆمارکرن.",
+                newClinicNote: "بۆ کلینیکا نوو: ناڤەکێ نوو بنڤیسە و پاسوۆردێ (112233) بنڤیسە دا ١٤ ڕۆژێن تاقیکرنێ بۆ تە ڤەبن.",
+                expTitle: "مۆلەتا بکارئینانا سیستەمی ب دوماهیک هات",
+                expDesc: "هەمی داتایێن کلینیکا تە د پاراستی نە ل سەر سێرڤەری. بۆ نووکرنا ئابوونا سالانە و کارپێکرنا دووبارە، پەیوەندیێ ب پشتەڤانیا تەکنیکی بکە:",
+                expContactBtn: "💬 پەیوەندی ب رێکا واتسئەپێ",
                 firstSetupTitle: "🛡️ تۆمارکرن و پاراستنا کلینیکا نوو",
-                firstSetupDesc: "ئەڤ ناڤێ کلینیکێ یێ نوویە! پاسوۆردێن تایبەت (ب کێمی ٦ ژمارە) بۆ سکرتێر و نوژداری دابنێ دا لسەر سێرڤەرێ گۆگلی بهێنە قوفلکرن:",
+                firstSetupDesc: "ئەڤ ناڤێ کلینیکێ یێ نوویە! پاسوۆردێن تایبەت (ب کێمی ٦ ژمارە) بۆ سکرتێر و نوژداری دابنێ (١٤ ڕۆژێن تاقیکرنێ ب خۆکاری دێ چالاک بن):",
                 clinicNameLabel: "ناڤێ کلینیکێ یان نوژداری (بۆ چاپکرنێ):",
                 newSecPassLabel: "پاسوۆردێ سکرتێری (6+):",
                 newDocPassLabel: "پاسوۆردێ نوژداری (6+):",
@@ -648,9 +684,12 @@
                 clinicIdPlaceholder: "مثال: د.أحمد",
                 passLabel: "كلمة المرور (6 أرقام على الأقل):",
                 loginBtn: "🔓 تسجيل الدخول (Login)",
-                newClinicNote: "للعيادة الجديدة: اكتب اسماً جديداً وكلمة المرور (112233) لتسجيل عيادتك على السيرفر.",
+                newClinicNote: "للعيادة الجديدة: اكتب اسماً جديداً وكلمة المرور (112233) لتفعيل 14 يوماً تجريبياً.",
+                expTitle: "انتهت صلاحية الاشتراك في النظام",
+                expDesc: "جميع بيانات عيادتك محفوظة بأمان على السيرفر. لتجديد الاشتراك السنوي وإعادة التفعيل، يرجى التواصل مع الدعم الفني:",
+                expContactBtn: "💬 تواصل عبر واتساب",
                 firstSetupTitle: "🛡️ تسجيل وتأمين العيادة الجديدة",
-                firstSetupDesc: "هذا الاسم جديد! قم بتعيين كلمات مرور خاصة (6 أرقام على الأقل) للسكرتير والطبيب لقفل العيادة على سيرفرات جوجل:",
+                firstSetupDesc: "هذا الاسم جديد! قم بتعيين كلمات مرور خاصة (6 أرقام على الأقل) للسكرتير والطبيب (سيتم تفعيل 14 يوماً تجريبياً تلقائياً):",
                 clinicNameLabel: "اسم العيادة أو الطبيب (للطباعة):",
                 newSecPassLabel: "كلمة مرور السكرتير (6+):",
                 newDocPassLabel: "كلمة مرور الطبيب (6+):",
@@ -730,9 +769,12 @@
                 clinicIdPlaceholder: "e.g. Dr.Azad",
                 passLabel: "Password (min 6 chars):",
                 loginBtn: "🔓 Login",
-                newClinicNote: "New clinic? Enter a new clinic name and password (112233) to register your clinic on the server.",
+                newClinicNote: "New clinic? Enter a new clinic name and password (112233) to activate a 14-day free trial.",
+                expTitle: "Subscription Expired",
+                expDesc: "All your clinic data is safely stored on our servers. To renew your annual subscription and reactivate access, please contact support:",
+                expContactBtn: "💬 Contact via WhatsApp",
                 firstSetupTitle: "🛡️ Register & Lock New Clinic",
-                firstSetupDesc: "This clinic name is new! Set custom passwords (6+ chars) for Secretary & Doctor to lock your clinic on Google's servers:",
+                firstSetupDesc: "This clinic name is new! Set custom passwords (6+ chars) for Secretary & Doctor (14-day free trial will activate automatically):",
                 clinicNameLabel: "Clinic or Doctor Name (for Print):",
                 newSecPassLabel: "Secretary Password (6+):",
                 newDocPassLabel: "Doctor Password (6+):",
@@ -889,6 +931,18 @@
             return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
+        function getFutureDateISO(daysToAdd) {
+            const d = new Date();
+            d.setDate(d.getDate() + daysToAdd);
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function isSubscriptionExpired(expiryStr) {
+            if (!expiryStr) return false;
+            const todayISO = getTodayISO();
+            return todayISO > expiryStr;
+        }
+
         function connectToClinicDatabase(hexKey, displayLabel) {
             if (patientsRef) off(patientsRef);
             if (callSignalRef) off(callSignalRef);
@@ -904,6 +958,15 @@
                 clinicSubtitle = s.clinicSub || "Medical Record";
                 document.getElementById('headerClinicName').innerText = clinicDisplayName;
                 document.getElementById('headerClinicCode').innerText = displayLabel || "";
+                document.getElementById('headerExpiryTag').innerText = s.expiryDate ? `📅 ${s.expiryDate}` : '📅 Active';
+
+                // پشکنینا مۆلەتێ (Subscription Check)
+                if (s.expiryDate && isSubscriptionExpired(s.expiryDate)) {
+                    document.getElementById('expClinicLabel').innerText = `${clinicDisplayName} (${s.expiryDate})`;
+                    document.getElementById('expiredScreen').style.display = 'flex';
+                } else {
+                    document.getElementById('expiredScreen').style.display = 'none';
+                }
             });
 
             onValue(patientsRef, (snapshot) => {
@@ -944,6 +1007,7 @@
                     return;
                 }
             }
+            document.getElementById('expiredScreen').style.display = 'none';
             showLoginScreen();
         });
 
@@ -1002,14 +1066,12 @@
                 const secEmail = `sec_${pendingNewClinicHex}@clinic.app`;
                 const docEmail = `doc_${pendingNewClinicHex}@clinic.app`;
 
-                // دروستکرنا هەژمارا نوژداری دگەل دانانا ناڤێ کلینیکێ ل سەر پڕۆفایلێ وی د Firebase Users دا
                 const docCred = await createUserWithEmailAndPassword(secondaryAuth, docEmail, dPass);
                 await updateProfile(docCred.user, {
                     displayName: `${cName} (نوژدار / Doctor)`
                 });
                 await signOut(secondaryAuth);
 
-                // دروستکرنا هەژمارا سکرتێری دگەل دانانا ناڤێ کلینیکێ ل سەر پڕۆفایلێ وی د Firebase Users دا
                 const secCred = await createUserWithEmailAndPassword(auth, secEmail, sPass);
                 await updateProfile(secCred.user, {
                     displayName: `${cName} (سکرتێر / Secretary)`
@@ -1018,18 +1080,21 @@
                 localStorage.setItem('last_clinic_name', pendingNewClinicRaw);
                 localStorage.setItem(`label_${pendingNewClinicHex}`, cName);
 
-                // خەزنکرنا ناڤێ کلینیکێ د داتابەیسی دا
+                // دانانا ١٤ ڕۆژێن تاقیکرنێ ب شێوەیەکێ خۆکار
+                const trialExpiry = getFutureDateISO(14);
+
                 await set(ref(db, `clinics/${pendingNewClinicHex}/settings`), {
                     clinicName: cName,
-                    clinicSub: "Medical Record"
+                    clinicSub: "Medical Record",
+                    expiryDate: trialExpiry
                 });
 
-                // تۆمارکرنا ناڤێ کلینیکێ د ئیندێکسا ئەدمینی دا دا ژ ناڤ داتابەیسی ژی هەمی کلینیک ب ناڤ دیار بن
                 await set(ref(db, `admin_index/${pendingNewClinicHex}`), {
                     clinicName: cName,
                     loginKey: pendingNewClinicRaw,
                     secEmail: secEmail,
                     docEmail: docEmail,
+                    expiryDate: trialExpiry,
                     createdAt: new Date().toISOString()
                 });
 
@@ -1139,6 +1204,7 @@
             currentRole = null;
             doctorSubTab = 'doctor';
             patientsList = [];
+            document.getElementById('expiredScreen').style.display = 'none';
         };
 
         function getTodayGB() { return new Date().toLocaleDateString('en-GB'); }
