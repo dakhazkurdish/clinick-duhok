@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Clinic System">
@@ -279,6 +280,9 @@
                 </div>
                 <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="padding: 12px; font-size: 1.05rem;" data-i18n="loginBtn">🔓 چوونا ژۆر (Login)</button>
             </form>
+        </div>
+    </div>
+
     <!-- ==================== رێکخستنا ناڤێ کلینیکێ ==================== -->
     <div id="clinicSettingsModal" class="modal-overlay" onclick="if(event.target === this) closeClinicSettings()">
         <div class="modal-box" style="max-width: 460px;">
@@ -519,7 +523,7 @@
         const pwaManifest = {
             name: "Clinic Management System",
             short_name: "Clinic App",
-            start_url: ".",
+            start_url: window.location.origin + "/",
             display: "standalone",
             background_color: "#0f766e",
             theme_color: "#0f766e",
@@ -557,7 +561,6 @@
                 loginBtn: "🔓 چوونا ژۆر (Login)",
                 secRoleOpt: "👩‍💼 سکرتێر",
                 docRoleOpt: "🩺 نوژدار",
-                contactNote: "🔒 سیستەم ب تەمامی یێ پاراستییە ب Firebase Auth. بۆ کڕینێ یان گۆهۆڕینا پاسوۆردی پەیوەندیێ ب رێڤەبەری بکە.",
                 settingsTitle: "⚙️ رێکخستنا زانیاریێن کلینیکێ",
                 clinicNameLabel: "ناڤێ کلینیکێ یان نوژداری:",
                 clinicSubLabel: "تایبەتمەندی / ناڤنیشان:",
@@ -639,7 +642,6 @@
                 loginBtn: "🔓 تسجيل الدخول (Login)",
                 secRoleOpt: "👩‍💼 السكرتير",
                 docRoleOpt: "🩺 الطبيب",
-                contactNote: "🔒 النظام محمي بالكامل بواسطة Firebase Auth. للاشتراك أو تغيير كلمة المرور تواصل مع الإدارة.",
                 settingsTitle: "⚙️ إعدادات معلومات العيادة",
                 clinicNameLabel: "اسم العيادة أو الطبيب:",
                 clinicSubLabel: "التخصص / العنوان:",
@@ -721,7 +723,6 @@
                 loginBtn: "🔓 Login",
                 secRoleOpt: "👩‍💼 Secretary",
                 docRoleOpt: "🩺 Doctor",
-                contactNote: "🔒 Protected by Firebase Auth. Contact the administrator for subscriptions or password resets.",
                 settingsTitle: "⚙️ Clinic Settings",
                 clinicNameLabel: "Clinic or Doctor Name:",
                 clinicSubLabel: "Specialty / Address:",
@@ -941,7 +942,6 @@
             });
         }
 
-        // پشکنینا ئۆتۆماتیکی یا Firebase Auth State
         onAuthStateChanged(auth, async (user) => {
             const t = translations[currentLang];
             if (user) {
@@ -951,7 +951,6 @@
                     return;
                 }
 
-                // پشکنینا ماوەیێ بسەرڤەچوونێ (expiryDate)
                 try {
                     const expSnap = await get(ref(db, `clinics/${sessionInfo.clinicKey}/settings/expiryDate`));
                     if (expSnap.exists()) {
