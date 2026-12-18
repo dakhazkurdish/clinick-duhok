@@ -24,6 +24,7 @@
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: var(--bg); color: var(--text); margin: 0; padding: 0; }
 
+        /* Language Switcher */
         .lang-bar { display: flex; gap: 6px; justify-content: center; }
         .lang-btn {
             background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
@@ -34,18 +35,23 @@
         .login-card .lang-btn { background: #e2e8f0; color: #334155; border: none; }
         .login-card .lang-btn.active { background: var(--primary); color: white; }
 
+        /* Login Screen */
         #loginScreen {
             min-height: 100vh; display: flex; justify-content: center; align-items: center;
             background: linear-gradient(135deg, #0f766e 0%, #115e59 100%); padding: 20px;
         }
         .login-card {
-            background: white; width: 100%; max-width: 440px; border-radius: 16px;
+            background: white; width: 100%; max-width: 430px; border-radius: 16px;
             padding: 28px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25); text-align: center;
         }
         .login-card h1 { color: var(--primary); margin: 12px 0 6px 0; font-size: 1.45rem; }
         .login-card p { color: #64748b; margin: 0 0 18px 0; font-size: 0.9rem; }
         .login-error {
             background: #fee2e2; color: #b91c1c; padding: 10px; border-radius: 8px;
+            font-size: 0.85rem; font-weight: bold; margin-bottom: 15px; display: none;
+        }
+        .login-success {
+            background: #dcfce7; color: #15803d; padding: 10px; border-radius: 8px;
             font-size: 0.85rem; font-weight: bold; margin-bottom: 15px; display: none;
         }
         .clinic-id-input {
@@ -55,32 +61,15 @@
         }
         .pass-input {
             width: 100%; padding: 11px; border: 2px solid #cbd5e1; border-radius: 10px;
-            font-size: 1.15rem; text-align: center; letter-spacing: 3px; margin-bottom: 15px;
+            font-size: 1.2rem; text-align: center; letter-spacing: 4px; margin-bottom: 15px;
         }
         .clinic-id-input:focus, .pass-input:focus { outline: none; border-color: var(--primary); }
-
-        .role-select-box {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
-        }
-        .role-opt {
-            padding: 10px; border: 2px solid #cbd5e1; border-radius: 10px;
-            cursor: pointer; font-weight: bold; font-size: 0.9rem; background: #f8fafc;
-        }
-        .role-opt.selected {
-            border-color: var(--primary); background: #f0fdfa; color: var(--primary-dark);
+        .forgot-link {
+            display: inline-block; margin-top: 14px; color: var(--secondary);
+            font-size: 0.9rem; font-weight: 600; cursor: pointer; text-decoration: underline;
         }
 
-        /* Subscription Lock Overlay */
-        #expiredScreen {
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 23, 42, 0.92); z-index: 9999;
-            justify-content: center; align-items: center; padding: 20px;
-        }
-        .expired-card {
-            background: white; max-width: 440px; width: 100%; border-radius: 16px;
-            padding: 30px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
-        }
-
+        /* Main App */
         #mainApp { display: none; }
         .navbar {
             background: var(--primary); color: white; padding: 14px 20px;
@@ -89,23 +78,34 @@
         }
         .navbar h1 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .clinic-code-tag { background: rgba(0,0,0,0.25); padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; }
-        .sub-badge {
-            background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35);
-            padding: 2px 8px; border-radius: 6px; font-size: 0.75rem;
-        }
         .live-dot { height: 10px; width: 10px; background-color: #4ade80; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px #4ade80; }
         
         .user-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .role-badge { background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 0.85rem; }
         
+        /* Doctor View Switcher */
         .doc-switcher {
-            display: none; background: rgba(0,0,0,0.2); padding: 3px; border-radius: 10px; gap: 4px;
+            display: none;
+            background: rgba(0,0,0,0.2);
+            padding: 3px;
+            border-radius: 10px;
+            gap: 4px;
         }
         .doc-switcher button {
-            background: transparent; border: none; color: white; padding: 6px 12px;
-            border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.8rem; transition: 0.2s;
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: 0.2s;
         }
-        .doc-switcher button.active { background: white; color: var(--primary); }
+        .doc-switcher button.active {
+            background: white;
+            color: var(--primary);
+        }
 
         .btn-settings {
             background: rgba(255,255,255,0.15); color: white; border: 1px solid rgba(255,255,255,0.4);
@@ -158,8 +158,29 @@
         .card h2 { margin-top: 0; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; font-size: 1.15rem; }
 
         .readonly-banner {
-            background: #e0f2fe; color: #0369a1; padding: 10px 15px; border-radius: 8px;
-            font-size: 0.85rem; font-weight: bold; margin-bottom: 15px; border: 1px solid #bae6fd;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border: 1px solid #bae6fd;
+        }
+
+        .returning-alert {
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-top: 6px;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .form-group { margin-bottom: 12px; text-align: start; }
@@ -242,31 +263,23 @@
             border-radius: 10px; padding: 15px; margin-bottom: 12px; background: #fff;
         }
 
+        /* Print Layout */
+        .print-footer {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px dashed #64748b;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
         @media print {
             body * { visibility: hidden; }
             #printArea, #printArea * { visibility: visible; }
-            #printArea { position: absolute; left: 0; top: 0; width: 100%; padding: 20px; border: 2px solid #000; }
+            #printArea { position: absolute; left: 0; top: 0; width: 100%; padding: 24px; border: 2px solid #0f766e; border-radius: 8px; }
         }
     </style>
 </head>
 <body>
-
-    <!-- ==================== شاشەیا ب دوماهیکهاتنا مۆلەتێ (Subscription Lock) ==================== -->
-    <div id="expiredScreen">
-        <div class="expired-card">
-            <div style="font-size: 3.5rem; margin-bottom: 10px;">⏳</div>
-            <h2 style="color: var(--danger); margin: 0 0 10px 0;" data-i18n="expTitle">مۆلەتا بکارئینانا سیستەمی ب دوماهیک هات</h2>
-            <p style="color: #475569; font-size: 0.95rem; line-height: 1.6;" data-i18n="expDesc">
-                هەمی داتایێن کلینیکا تە د پاراستی نە ل سەر سێرڤەری. بۆ نووکرنا ئابوونا سالانە و کارپێکرنا دووبارە، پەیوەندیێ ب پشتەڤانیا تەکنیکی بکە:
-            </p>
-            <div style="background:#f1f5f9; padding:10px; border-radius:8px; margin:15px 0; font-weight:bold; color:var(--primary-dark);" id="expClinicLabel">-</div>
-            <!-- ل جهێ 9647500000000 ژمارا خۆ یا واتسئەپێ بنڤیسە -->
-            <a href="https://wa.me/9647503981661?text=سلاڤ، مە دڤێت ئابوونا سیستەمێ کلینیکێ نوو بکەین." target="_blank" class="btn btn-whatsapp" style="width:100%; padding:12px; font-size:1rem; text-decoration:none; margin-bottom:10px;" data-i18n="expContactBtn">
-                💬 پەیوەندی ب رێکا واتسئەپێ
-            </a>
-            <button onclick="handleLogout()" class="btn btn-cancel" data-i18n="logoutBtn">🚪 دەرکەفتن</button>
-        </div>
-    </div>
 
     <!-- ==================== ١. شاشەیا چوونا ژۆر (Login) ==================== -->
     <div id="loginScreen">
@@ -276,70 +289,104 @@
                 <button type="button" class="lang-btn" id="lbtn-ar" onclick="setLanguage('ar')">عربي</button>
                 <button type="button" class="lang-btn" id="lbtn-en" onclick="setLanguage('en')">English</button>
             </div>
-            <div style="font-size: 2.8rem; margin-top: 10px;">🛡️</div>
+            <div style="font-size: 2.8rem; margin-top: 10px;">🏥</div>
             <h1 data-i18n="appTitle">سیستەمێ رێڤەبرنا کلینیکان</h1>
-            <p data-i18n="loginSub">هەژمارا خۆ هەلبژێرە و ناڤێ کلینیکێ و پاسوۆردی بنڤیسە</p>
+            <p data-i18n="loginSub">ناڤێ کلینیکێ و پاسوۆردێ خۆ بنڤیسە بۆ چوونا ژۆر</p>
 
             <div id="loginError" class="login-error"></div>
+            <div id="loginSuccess" class="login-success"></div>
 
             <form onsubmit="handleLogin(event)">
-                <div class="role-select-box">
-                    <div class="role-opt selected" id="optSec" onclick="selectLoginRole('sec')" data-i18n="secRoleOpt">👩‍💼 سکرتێر</div>
-                    <div class="role-opt" id="optDoc" onclick="selectLoginRole('doc')" data-i18n="docRoleOpt">🩺 نوژدار</div>
-                </div>
-
                 <div class="form-group">
-                    <label data-i18n="clinicIdLabel">ناڤ یان کۆدێ کلینیکێ:</label>
+                    <label data-i18n="clinicIdLabel">کۆد یان ناڤێ کلینیکێ:</label>
                     <input type="text" id="loginClinicId" class="clinic-id-input" data-i18n-placeholder="clinicIdPlaceholder" placeholder="بۆ نموونە: د.ئازاد" required autofocus>
                 </div>
                 <div class="form-group">
-                    <label data-i18n="passLabel">پاسوۆرد (ب کێمی ٦ ژمارە):</label>
-                    <input type="password" id="loginPassword" class="pass-input" placeholder="••••••" minlength="6" required>
+                    <label data-i18n="passLabel">پاسوۆرد (PIN):</label>
+                    <input type="password" id="loginPassword" class="pass-input" placeholder="••••" required>
                 </div>
                 <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="padding: 12px; font-size: 1.05rem;" data-i18n="loginBtn">🔓 چوونا ژۆر (Login)</button>
             </form>
 
-            <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 0.82rem; color: #64748b;" data-i18n="newClinicNote">
-                بۆ کلینیکا نوو: ناڤەکێ نوو بنڤیسە و پاسوۆردێ (112233) بنڤیسە دا ١٤ ڕۆژێن تاقیکرنێ بۆ تە ڤەبن.
+            <span class="forgot-link" onclick="openForgotModal()" data-i18n="forgotLink">🔑 پاسوۆرد من ژ بیر کریە؟</span>
+
+            <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 0.8rem; color: #64748b;" data-i18n="defaultPassNote">
+                پاسوۆردێن دەستپێکێ بۆ کلینیکا نوو: سکرتێر (1122) | نوژدار (9988)
             </div>
         </div>
     </div>
 
-    <!-- ==================== تۆمارکرنا کلینیکا نوو ==================== -->
+    <!-- ==================== نەچارکرنا گۆهۆڕینا پاسوۆردێ دەستپێکێ ==================== -->
     <div id="firstSetupModal" class="modal-overlay">
         <div class="modal-box" style="max-width: 450px;">
             <div class="modal-header">
-                <h2 style="margin:0; color:var(--primary); font-size:1.15rem;" data-i18n="firstSetupTitle">🛡️ تۆمارکرن و پاراستنا کلینیکا نوو</h2>
+                <h2 style="margin:0; color:var(--danger); font-size:1.15rem;" data-i18n="firstSetupTitle">🛡️ پاراستنا کلینیکا نوو (پێتڤییە)</h2>
             </div>
             <p style="font-size:0.9rem; color:#475569; margin-top:0;" data-i18n="firstSetupDesc">
-                ئەڤ ناڤێ کلینیکێ یێ نوویە! پاسوۆردێن تایبەت (ب کێمی ٦ ژمارە) بۆ سکرتێر و نوژداری دابنێ (١٤ ڕۆژێن تاقیکرنێ ب خۆکاری دێ چالاک بن):
+                بۆ پاراستنا کلینیکا خۆ دا چ کلینیکێن دی نەشێن بهێنە ژۆر، پاسوۆردێن نوو بۆ سکرتێر و نوژداری و کۆدەکێ تایبەت یێ رێکپێدانێ دابنێ:
             </p>
-            <div id="setupError" class="login-error"></div>
-            <form onsubmit="registerNewClinicOnServer(event)">
+            <form onsubmit="saveFirstTimeSetup(event)">
                 <div class="form-group">
                     <label data-i18n="clinicNameLabel">ناڤێ کلینیکێ یان نوژداری (بۆ چاپکرنێ):</label>
                     <input type="text" id="initClinicName" required>
                 </div>
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                     <div class="form-group">
-                        <label data-i18n="newSecPassLabel">پاسوۆردێ سکرتێری (6+):</label>
-                        <input type="text" id="initSecPass" minlength="6" required placeholder="112233">
+                        <label data-i18n="newSecPassLabel">پاسوۆردێ نوو یێ سکرتێری:</label>
+                        <input type="text" id="initSecPass" minlength="4" required placeholder="4+ digits">
                     </div>
                     <div class="form-group">
-                        <label data-i18n="newDocPassLabel">پاسوۆردێ نوژداری (6+):</label>
-                        <input type="text" id="initDocPass" minlength="6" required placeholder="998877">
+                        <label data-i18n="newDocPassLabel">پاسوۆردێ نوو یێ نوژداری:</label>
+                        <input type="text" id="initDocPass" minlength="4" required placeholder="4+ digits">
                     </div>
                 </div>
-                <button type="submit" id="saveSetupBtn" class="btn btn-success" style="width:100%; padding:12px;" data-i18n="saveSetupBtn">💾 دروستکرن و قوفلکرنا کلینیکێ</button>
+                <div class="form-group">
+                    <label data-i18n="customRecoveryLabel">کۆدێ رێکپێدانێ یێ تایبەت (بۆ دەمێ ژبیرکرنێ):</label>
+                    <input type="text" id="initRecoveryPin" minlength="4" required placeholder="بۆ نموونە: 7788">
+                </div>
+                <button type="submit" class="btn btn-success" style="width:100%; padding:12px;" data-i18n="saveSetupBtn">💾 خەزنکرن و دەستپێکرن</button>
             </form>
         </div>
     </div>
 
-    <!-- ==================== رێکخستنا ناڤێ کلینیکێ و گۆهۆڕینا پاسوۆردی ==================== -->
+    <!-- ==================== پەنجەرەیا گۆهۆڕینا پاسوۆردی ==================== -->
+    <div id="forgotModal" class="modal-overlay" onclick="if(event.target === this) closeForgotModal()">
+        <div class="modal-box" style="max-width: 420px;">
+            <div class="modal-header">
+                <h2 style="margin:0; color:var(--primary); font-size:1.15rem;" data-i18n="resetTitle">🔑 نووکرنا پاسوۆردی</h2>
+                <button class="close-btn" onclick="closeForgotModal()">✕</button>
+            </div>
+            <div id="resetError" class="login-error"></div>
+            <form onsubmit="handleResetPassword(event)">
+                <div class="form-group">
+                    <label data-i18n="clinicIdLabel">کۆد یان ناڤێ کلینیکێ:</label>
+                    <input type="text" id="resetClinicId" data-i18n-placeholder="clinicIdPlaceholder" style="font-weight:bold;" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="whichAccount">پاسوۆردێ کێ دڤێت بگهۆڕی؟</label>
+                    <select id="resetRoleSelect">
+                        <option value="secretary" data-i18n="secRoleOpt">👩‍💼 هەژمارا سکرتێری</option>
+                        <option value="doctor" data-i18n="docRoleOpt">🩺 هەژمارا نوژداری</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="recoveryPinLabel">کۆدێ رێکپێدانێ (Recovery PIN):</label>
+                    <input type="password" id="masterPinInput" required>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="newPassInputLabel">پاسوۆردێ نوو:</label>
+                    <input type="text" id="newPassInput" minlength="4" required>
+                </div>
+                <button type="submit" class="btn btn-success" style="width:100%; padding:12px;" data-i18n="saveNewPassBtn">💾 خەزنکرنا پاسوۆردێ نوو</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== رێکخستنا ناڤێ کلینیکێ ==================== -->
     <div id="clinicSettingsModal" class="modal-overlay" onclick="if(event.target === this) closeClinicSettings()">
         <div class="modal-box" style="max-width: 460px;">
             <div class="modal-header">
-                <h2 style="margin:0; color:var(--primary); font-size:1.15rem;" data-i18n="settingsTitle">⚙️ رێکخستن و گۆهۆڕینا پاسوۆردی</h2>
+                <h2 style="margin:0; color:var(--primary); font-size:1.15rem;" data-i18n="settingsTitle">⚙️ رێکخستنا زانیاریێن کلینیکێ</h2>
                 <button class="close-btn" onclick="closeClinicSettings()">✕</button>
             </div>
             <form onsubmit="saveClinicSettings(event)">
@@ -350,10 +397,6 @@
                 <div class="form-group">
                     <label data-i18n="clinicSubLabel">تایبەتمەندی / ناڤنیشان:</label>
                     <input type="text" id="setClinicSub">
-                </div>
-                <div class="form-group" style="border-top:1px solid #e2e8f0; padding-top:10px;">
-                    <label data-i18n="changeMyPassLabel">گۆهۆڕینا پاسوۆردێ هەژمارا من یا نها (بجێبهێلە ئەگەر ناگۆهۆڕی):</label>
-                    <input type="password" id="setNewMyPass" minlength="6" placeholder="6+ digits">
                 </div>
                 <button type="submit" class="btn btn-primary" data-i18n="saveBtn">💾 خەزنکرن</button>
             </form>
@@ -367,7 +410,6 @@
                 <span class="live-dot"></span> 
                 <span>🏥 <span id="headerClinicName">Clinic</span></span>
                 <span class="clinic-code-tag" id="headerClinicCode">-</span>
-                <span class="sub-badge" id="headerExpiryTag" title="بەروارێ مۆلەتێ">📅 -</span>
             </h1>
             <div class="user-controls">
                 <div class="doc-switcher" id="doctorViewSwitcher">
@@ -380,7 +422,7 @@
                     <button type="button" class="lang-btn" id="mbtn-ar" onclick="setLanguage('ar')">عربي</button>
                     <button type="button" class="lang-btn" id="mbtn-en" onclick="setLanguage('en')">EN</button>
                 </div>
-                <button class="btn-settings" onclick="openClinicSettings()" data-i18n="navSettings">⚙️ رێکخستن</button>
+                <button class="btn-settings" onclick="openClinicSettings()" data-i18n="navSettings">⚙️ ناڤێ کلینیکێ</button>
                 <span class="role-badge" id="activeRoleBadge">-</span>
                 <button class="btn-logout" onclick="handleLogout()" data-i18n="logoutBtn">🚪 دەرکەفتن</button>
             </div>
@@ -447,7 +489,11 @@
                             </div>
                             <div class="form-group">
                                 <label data-i18n="pPhoneLabel">ژمارا موبایلێ (واتسئەپ):</label>
-                                <input type="tel" id="pPhone" required placeholder="0750XXXXXXX">
+                                <input type="tel" id="pPhone" oninput="checkReturningPatient()" required placeholder="0750XXXXXXX">
+                                <div id="returningAlert" class="returning-alert">
+                                    <span id="returningAlertText"></span>
+                                    <button type="button" class="btn btn-warning" style="width:auto; padding:4px 10px; font-size:0.8rem;" onclick="applyFollowupAuto()" data-i18n="markFollowupBtn">بکە پێداچوون</button>
+                                </div>
                             </div>
                             <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:10px;">
                                 <div class="form-group">
@@ -501,7 +547,10 @@
                         <div id="activePatientPanel" style="display:none;">
                             <div class="active-patient-box">
                                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                                    <h3 style="margin:0; color:var(--primary);" id="docPName">-</h3>
+                                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                        <h3 style="margin:0; color:var(--primary);" id="docPName">-</h3>
+                                        <span id="docPTypeBadge"></span>
+                                    </div>
                                     <div style="display:flex; gap:6px; align-items:center;">
                                         <button type="button" class="btn btn-profile" id="docHistoryBtn" data-i18n="historyBtn">📜 سەرەدانێن بەرێ</button>
                                         <span class="badge badge-status" id="docPId">ID: -</span>
@@ -556,9 +605,9 @@
 
     <!-- بەشێ چاپکرنێ -->
     <div id="printArea" style="display:none;">
-        <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:12px; margin-bottom:20px;">
-            <h1 style="margin:0; font-size:1.6rem;" id="printClinicTitle">Clinic</h1>
-            <p style="margin:4px 0; font-size:1rem; color:#333;" id="printClinicSub">Medical Record</p>
+        <div style="text-align:center; border-bottom:2px solid #0f766e; padding-bottom:12px; margin-bottom:20px;">
+            <h1 style="margin:0; font-size:1.7rem; color:#0f766e;" id="printClinicTitle">Clinic</h1>
+            <p style="margin:4px 0; font-size:1rem; color:#334155;" id="printClinicSub">Medical Record</p>
         </div>
         <div id="printContent"></div>
     </div>
@@ -566,10 +615,9 @@
     <!-- Firebase SDKs -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getDatabase, ref, set, push, onValue, update, remove, off } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-        import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updatePassword, updateProfile, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+        import { getDatabase, ref, set, push, onValue, update, remove, get, off } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-        // PWA Manifest
+        // دروستکرنا فایلێ Manifest بۆ PWA
         const pwaManifest = {
             name: "Clinic Management System",
             short_name: "Clinic App",
@@ -589,31 +637,47 @@
         manifestLink.href = URL.createObjectURL(manifestBlob);
         document.head.appendChild(manifestLink);
 
-        // ==================== ٣ زمان ====================
+        // پاککرنا تێکستی بۆ پاراستن ژ XSS
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // ==================== فەرهەنگا ٣ زمانان ====================
         const translations = {
             ku: {
                 dir: "rtl",
                 appTitle: "سیستەمێ رێڤەبرنا کلینیکان",
-                loginSub: "هەژمارا خۆ هەلبژێرە و ناڤێ کلینیکێ و پاسوۆردی بنڤیسە",
+                loginSub: "ناڤێ کلینیکێ و پاسوۆردێ خۆ بنڤیسە بۆ چوونا ژۆر",
                 clinicIdLabel: "ناڤ یان کۆدێ کلینیکێ:",
                 clinicIdPlaceholder: "بۆ نموونە: د.ئازاد",
-                passLabel: "پاسوۆرد (ب کێمی ٦ ژمارە):",
+                passLabel: "پاسوۆرد (PIN):",
                 loginBtn: "🔓 چوونا ژۆر (Login)",
-                newClinicNote: "بۆ کلینیکا نوو: ناڤەکێ نوو بنڤیسە و پاسوۆردێ (112233) بنڤیسە دا ١٤ ڕۆژێن تاقیکرنێ بۆ تە ڤەبن.",
-                expTitle: "مۆلەتا بکارئینانا سیستەمی ب دوماهیک هات",
-                expDesc: "هەمی داتایێن کلینیکا تە د پاراستی نە ل سەر سێرڤەری. بۆ نووکرنا ئابوونا سالانە و کارپێکرنا دووبارە، پەیوەندیێ ب پشتەڤانیا تەکنیکی بکە:",
-                expContactBtn: "💬 پەیوەندی ب رێکا واتسئەپێ",
-                firstSetupTitle: "🛡️ تۆمارکرن و پاراستنا کلینیکا نوو",
-                firstSetupDesc: "ئەڤ ناڤێ کلینیکێ یێ نوویە! پاسوۆردێن تایبەت (ب کێمی ٦ ژمارە) بۆ سکرتێر و نوژداری دابنێ (١٤ ڕۆژێن تاقیکرنێ ب خۆکاری دێ چالاک بن):",
+                forgotLink: "🔑 پاسوۆرد من ژ بیر کریە؟",
+                defaultPassNote: "پاسوۆردێن دەستپێکێ بۆ کلینیکا نوو: سکرتێر (1122) | نوژدار (9988)",
+                firstSetupTitle: "🛡️ پاراستنا کلینیکا نوو (پێتڤییە)",
+                firstSetupDesc: "بۆ پاراستنا کلینیکا خۆ دا چ کلینیکێن دی نەشێن بهێنە ژۆر، پاسوۆردێن نوو بۆ سکرتێر و نوژداری و کۆدەکێ تایبەت یێ رێکپێدانێ دابنێ:",
                 clinicNameLabel: "ناڤێ کلینیکێ یان نوژداری (بۆ چاپکرنێ):",
-                newSecPassLabel: "پاسوۆردێ سکرتێری (6+):",
-                newDocPassLabel: "پاسوۆردێ نوژداری (6+):",
-                saveSetupBtn: "💾 دروستکرن و قوفلکرنا کلینیکێ",
-                settingsTitle: "⚙️ رێکخستن و گۆهۆڕینا پاسوۆردی",
+                newSecPassLabel: "پاسوۆردێ نوو یێ سکرتێری:",
+                newDocPassLabel: "پاسوۆردێ نوو یێ نوژداری:",
+                customRecoveryLabel: "کۆدێ رێکپێدانێ یێ تایبەت (بۆ دەمێ ژبیرکرنێ):",
+                saveSetupBtn: "💾 خەزنکرن و دەستپێکرن",
+                resetTitle: "🔑 نووکرنا پاسوۆردی",
+                whichAccount: "پاسوۆردێ کێ دڤێت بگهۆڕی؟",
+                secRoleOpt: "👩‍💼 هەژمارا سکرتێری",
+                docRoleOpt: "🩺 هەژمارا نوژداری",
+                recoveryPinLabel: "کۆدێ رێکپێدانێ (Recovery PIN):",
+                newPassInputLabel: "پاسوۆردێ نوو:",
+                saveNewPassBtn: "💾 خەزنکرنا پاسوۆردێ نوو",
+                settingsTitle: "⚙️ رێکخستنا زانیاریێن کلینیکێ",
                 clinicSubLabel: "تایبەتمەندی / ناڤنیشان:",
-                changeMyPassLabel: "گۆهۆڕینا پاسوۆردێ هەژمارا من یا نها (بجێبهێلە ئەگەر ناگۆهۆڕی):",
                 saveBtn: "💾 خەزنکرن",
-                navSettings: "⚙️ رێکخستن",
+                navSettings: "⚙️ ناڤێ کلینیکێ",
                 logoutBtn: "🚪 دەرکەفتن",
                 tabDocMain: "🩺 شاشەیا نوژداری",
                 tabDocSecView: "👁️ لیستا سکرتێری",
@@ -657,15 +721,13 @@
                 notesLabel: "تێبینیێن زێدەتر:",
                 finishBtn: "✅ خەزنکرن و تەمامکرن",
                 printBtn: "🖨️ چاپکرن (PDF)",
-                secRoleOpt: "👩‍💼 سکرتێر",
-                docRoleOpt: "🩺 نوژدار",
                 secBadge: "👩‍💼 سکرتێر",
                 docBadge: "🩺 نوژدار",
                 statusWaiting: "⏳ ل هیڤیێ",
                 statusInRoom: "🟢 د ژۆرڤەیە",
                 statusDone: "✔️ تەمام بوو",
                 badgeNew: "سەرەدانا نوو",
-                badgeFollowup: "پێداچوون",
+                badgeFollowup: "پێداچوون (مراجع)",
                 badgeUrgent: "بلەز",
                 freeText: "بێ بەرامبەر",
                 currency: "د.ع",
@@ -674,31 +736,43 @@
                 openBtn: "ڤەکرن",
                 noPatientsMsg: "چ نەخۆش د ڤێ رێکەفتێ دا نەهاتینە تۆمارکرن.",
                 errInvalidLogin: "❌ ناڤێ کلینیکێ یان پاسوۆرد یێ خەلەتە!",
-                confirmDelete: "ئەرێ تو پشتڕاستی کو دڤێت ڤی نەخۆشی ژێ ببەی؟"
+                errInvalidPin: "❌ کۆدێ رێکپێدانێ (Recovery PIN) یێ خەلەتە!",
+                succPassChanged: "✅ پاسوۆرد ب سەرکەفتیانە هاتە گۆهۆڕین!",
+                confirmDelete: "ئەرێ تو پشتڕاستی کو دڤێت ڤی نەخۆشی ژێ ببەی؟",
+                callRoomMsg: "بۆ ژۆرا نوژداری!",
+                markFollowupBtn: "بکە پێداچوون",
+                returningMsg: "ئەڤ نەخۆشە بەرێ هاتییە",
+                timesWord: "جار",
+                docSigLabel: "ئیمزا و مۆرا نوژداری:"
             },
             ar: {
                 dir: "rtl",
                 appTitle: "نظام إدارة العيادات الطبية",
-                loginSub: "اختر الحساب وأدخل اسم العيادة وكلمة المرور",
+                loginSub: "أدخل اسم العيادة وكلمة المرور للدخول",
                 clinicIdLabel: "اسم أو رمز العيادة:",
                 clinicIdPlaceholder: "مثال: د.أحمد",
-                passLabel: "كلمة المرور (6 أرقام على الأقل):",
+                passLabel: "كلمة المرور (PIN):",
                 loginBtn: "🔓 تسجيل الدخول (Login)",
-                newClinicNote: "للعيادة الجديدة: اكتب اسماً جديداً وكلمة المرور (112233) لتفعيل 14 يوماً تجريبياً.",
-                expTitle: "انتهت صلاحية الاشتراك في النظام",
-                expDesc: "جميع بيانات عيادتك محفوظة بأمان على السيرفر. لتجديد الاشتراك السنوي وإعادة التفعيل، يرجى التواصل مع الدعم الفني:",
-                expContactBtn: "💬 تواصل عبر واتساب",
-                firstSetupTitle: "🛡️ تسجيل وتأمين العيادة الجديدة",
-                firstSetupDesc: "هذا الاسم جديد! قم بتعيين كلمات مرور خاصة (6 أرقام على الأقل) للسكرتير والطبيب (سيتم تفعيل 14 يوماً تجريبياً تلقائياً):",
+                forgotLink: "🔑 نسيت كلمة المرور؟",
+                defaultPassNote: "كلمات المرور الافتراضية للعيادة الجديدة: السكرتير (1122) | الطبيب (9988)",
+                firstSetupTitle: "🛡️ تأمين العيادة الجديدة (مطلوب)",
+                firstSetupDesc: "لحماية بيانات عيادتك من دخول أي عيادة أخرى، يرجى تعيين كلمات مرور جديدة ورمز استرداد خاص بك:",
                 clinicNameLabel: "اسم العيادة أو الطبيب (للطباعة):",
-                newSecPassLabel: "كلمة مرور السكرتير (6+):",
-                newDocPassLabel: "كلمة مرور الطبيب (6+):",
-                saveSetupBtn: "💾 إنشاء وقفل العيادة",
-                settingsTitle: "⚙️ الإعدادات وتغيير كلمة المرور",
+                newSecPassLabel: "كلمة مرور السكرتير الجديدة:",
+                newDocPassLabel: "كلمة مرور الطبيب الجديدة:",
+                customRecoveryLabel: "رمز الاسترداد الخاص (Recovery PIN):",
+                saveSetupBtn: "💾 حفظ وبدء الاستخدام",
+                resetTitle: "🔑 إعادة تعيين كلمة المرور",
+                whichAccount: "أي حساب تريد تغيير كلمة مروره؟",
+                secRoleOpt: "👩‍💼 حساب السكرتير",
+                docRoleOpt: "🩺 حساب الطبيب",
+                recoveryPinLabel: "رمز الاسترداد (Recovery PIN):",
+                newPassInputLabel: "كلمة المرور الجديدة:",
+                saveNewPassBtn: "💾 حفظ كلمة المرور الجديدة",
+                settingsTitle: "⚙️ إعدادات معلومات العيادة",
                 clinicSubLabel: "التخصص / العنوان:",
-                changeMyPassLabel: "تغيير كلمة مرور حسابي الحالي (اتركه فارغاً لعدم التغيير):",
                 saveBtn: "💾 حفظ",
-                navSettings: "⚙️ الإعدادات",
+                navSettings: "⚙️ اسم العيادة",
                 logoutBtn: "🚪 خروج",
                 tabDocMain: "🩺 شاشة الطبيب",
                 tabDocSecView: "👁️ قائمة السكرتير",
@@ -742,8 +816,6 @@
                 notesLabel: "ملاحظات إضافية:",
                 finishBtn: "✅ حفظ الملف وإنهاء الكشف",
                 printBtn: "🖨️ طباعة الملف (PDF)",
-                secRoleOpt: "👩‍💼 السكرتير",
-                docRoleOpt: "🩺 الطبيب",
                 secBadge: "👩‍💼 السكرتير",
                 docBadge: "🩺 الطبيب",
                 statusWaiting: "⏳ في الانتظار",
@@ -759,31 +831,43 @@
                 openBtn: "فتح",
                 noPatientsMsg: "لا يوجد مرضى مسجلين في هذا التاريخ.",
                 errInvalidLogin: "❌ اسم العيادة أو كلمة المرور غير صحيحة!",
-                confirmDelete: "هل أنت متأكد من حذف هذا المريض نهائياً؟"
+                errInvalidPin: "❌ رمز الاسترداد غير صحيح!",
+                succPassChanged: "✅ تم تغيير كلمة المرور بنجاح!",
+                confirmDelete: "هل أنت متأكد من حذف هذا المريض نهائياً؟",
+                callRoomMsg: "إلى غرفة الطبيب!",
+                markFollowupBtn: "تعيين كمراجعة",
+                returningMsg: "هذا المريض زار العيادة سابقاً",
+                timesWord: "مرات",
+                docSigLabel: "توقيع وختم الطبيب:"
             },
             en: {
                 dir: "ltr",
                 appTitle: "Clinic Management System",
-                loginSub: "Select role and enter Clinic Name & Password",
+                loginSub: "Enter your Clinic Name/ID and PIN to sign in",
                 clinicIdLabel: "Clinic Name / ID:",
                 clinicIdPlaceholder: "e.g. Dr.Azad",
-                passLabel: "Password (min 6 chars):",
+                passLabel: "Password (PIN):",
                 loginBtn: "🔓 Login",
-                newClinicNote: "New clinic? Enter a new clinic name and password (112233) to activate a 14-day free trial.",
-                expTitle: "Subscription Expired",
-                expDesc: "All your clinic data is safely stored on our servers. To renew your annual subscription and reactivate access, please contact support:",
-                expContactBtn: "💬 Contact via WhatsApp",
-                firstSetupTitle: "🛡️ Register & Lock New Clinic",
-                firstSetupDesc: "This clinic name is new! Set custom passwords (6+ chars) for Secretary & Doctor (14-day free trial will activate automatically):",
+                forgotLink: "🔑 Forgot Password?",
+                defaultPassNote: "Default PINs for new clinic: Secretary (1122) | Doctor (9988)",
+                firstSetupTitle: "🛡️ Secure Your New Clinic (Required)",
+                firstSetupDesc: "To protect your clinic from unauthorized access, please set custom PINs for Secretary & Doctor and your private Recovery PIN:",
                 clinicNameLabel: "Clinic or Doctor Name (for Print):",
-                newSecPassLabel: "Secretary Password (6+):",
-                newDocPassLabel: "Doctor Password (6+):",
-                saveSetupBtn: "💾 Create & Lock Clinic",
-                settingsTitle: "⚙️ Settings & Password",
+                newSecPassLabel: "New Secretary PIN:",
+                newDocPassLabel: "New Doctor PIN:",
+                customRecoveryLabel: "Private Recovery PIN (for password reset):",
+                saveSetupBtn: "💾 Save & Continue",
+                resetTitle: "🔑 Reset Password (PIN)",
+                whichAccount: "Which account PIN to reset?",
+                secRoleOpt: "👩‍💼 Secretary Account",
+                docRoleOpt: "🩺 Doctor Account",
+                recoveryPinLabel: "Recovery PIN:",
+                newPassInputLabel: "New Password (PIN):",
+                saveNewPassBtn: "💾 Save New PIN",
+                settingsTitle: "⚙️ Clinic Settings",
                 clinicSubLabel: "Specialty / Address:",
-                changeMyPassLabel: "Change my current account password (leave blank to keep):",
                 saveBtn: "💾 Save",
-                navSettings: "⚙️ Settings",
+                navSettings: "⚙️ Clinic Info",
                 logoutBtn: "🚪 Logout",
                 tabDocMain: "🩺 Doctor Panel",
                 tabDocSecView: "👁️ Secretary List",
@@ -827,8 +911,6 @@
                 notesLabel: "Additional Notes:",
                 finishBtn: "✅ Save & Finish",
                 printBtn: "🖨️ Print File (PDF)",
-                secRoleOpt: "👩‍💼 Secretary",
-                docRoleOpt: "🩺 Doctor",
                 secBadge: "👩‍💼 Secretary",
                 docBadge: "🩺 Doctor",
                 statusWaiting: "⏳ Waiting",
@@ -843,8 +925,15 @@
                 waBtn: "WhatsApp",
                 openBtn: "Open",
                 noPatientsMsg: "No patients registered on this date.",
-                errInvalidLogin: "❌ Invalid Clinic Name or Password!",
-                confirmDelete: "Are you sure you want to delete this patient?"
+                errInvalidLogin: "❌ Invalid Clinic Name or PIN!",
+                errInvalidPin: "❌ Invalid Recovery PIN!",
+                succPassChanged: "✅ Password updated successfully!",
+                confirmDelete: "Are you sure you want to delete this patient?",
+                callRoomMsg: "Please enter Doctor's room!",
+                markFollowupBtn: "Set Follow-up",
+                returningMsg: "Returning patient",
+                timesWord: "visits",
+                docSigLabel: "Doctor's Signature & Stamp:"
             }
         };
 
@@ -874,11 +963,24 @@
             });
 
             if (currentRole) {
-                document.getElementById('activeRoleBadge').innerText = currentRole === 'sec' ? t.secBadge : t.docBadge;
+                document.getElementById('activeRoleBadge').innerText = currentRole === 'secretary' ? t.secBadge : t.docBadge;
             }
             updateDateLabelText();
             updateUI();
         };
+
+        // چالاککرنا دەنگی بۆ موبایل و Safari
+        let sharedAudioCtx = null;
+        function unlockAudio() {
+            if (!sharedAudioCtx) {
+                sharedAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume();
+            }
+        }
+        document.addEventListener('click', unlockAudio, { once: true });
+        document.addEventListener('touchstart', unlockAudio, { once: true });
 
         // ==================== Firebase Config ====================
         const firebaseConfig = {
@@ -894,9 +996,6 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
-        const auth = getAuth(app);
-        const secondaryApp = initializeApp(firebaseConfig, "Secondary");
-        const secondaryAuth = getAuth(secondaryApp);
 
         let patientsRef = null;
         let callSignalRef = null;
@@ -907,66 +1006,36 @@
         let editingPatientKey = null;
         let lastCallTimestamp = 0;
 
-        let selectedLoginRole = 'sec';
-        let currentClinicKey = null;
-        let currentClinicRawName = localStorage.getItem('last_clinic_name') || '';
-        let currentRole = null;
+        let currentClinicKey = sessionStorage.getItem('clinic_key') || null;
+        let currentClinicRawName = sessionStorage.getItem('clinic_raw_name') || null;
+        let currentRole = sessionStorage.getItem('clinic_role') || null;
         let doctorSubTab = 'doctor';
         let clinicDisplayName = "Clinic";
         let clinicSubtitle = "Medical Record";
 
-        if (currentClinicRawName) {
-            document.getElementById('loginClinicId').value = currentClinicRawName;
+        function makeFirebaseSafeKey(rawText) {
+            return rawText
+                .trim()
+                .toLowerCase()
+                .replace(/\s+/g, '_')
+                .replace(/[.#$\[\]\/\\]/g, '_');
         }
 
-        window.selectLoginRole = function(role) {
-            selectedLoginRole = role;
-            document.getElementById('optSec').classList.toggle('selected', role === 'sec');
-            document.getElementById('optDoc').classList.toggle('selected', role === 'doc');
-        };
-
-        function encodeClinicToHexKey(rawText) {
-            const normalized = rawText.trim().toLowerCase().replace(/\s+/g, '');
-            const bytes = new TextEncoder().encode(normalized);
-            return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        function getFutureDateISO(daysToAdd) {
-            const d = new Date();
-            d.setDate(d.getDate() + daysToAdd);
-            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-        }
-
-        function isSubscriptionExpired(expiryStr) {
-            if (!expiryStr) return false;
-            const todayISO = getTodayISO();
-            return todayISO > expiryStr;
-        }
-
-        function connectToClinicDatabase(hexKey, displayLabel) {
+        function connectToClinicDatabase(safeKey, displayLabel) {
             if (patientsRef) off(patientsRef);
             if (callSignalRef) off(callSignalRef);
             if (settingsRef) off(settingsRef);
 
-            patientsRef = ref(db, `clinics/${hexKey}/patients`);
-            callSignalRef = ref(db, `clinics/${hexKey}/callSignal`);
-            settingsRef = ref(db, `clinics/${hexKey}/settings`);
+            patientsRef = ref(db, `clinics/${safeKey}/patients`);
+            callSignalRef = ref(db, `clinics/${safeKey}/callSignal`);
+            settingsRef = ref(db, `clinics/${safeKey}/settings`);
 
             onValue(settingsRef, (snapshot) => {
                 const s = snapshot.val() || {};
-                clinicDisplayName = s.clinicName || displayLabel || "Clinic";
+                clinicDisplayName = s.clinicName || displayLabel;
                 clinicSubtitle = s.clinicSub || "Medical Record";
                 document.getElementById('headerClinicName').innerText = clinicDisplayName;
-                document.getElementById('headerClinicCode').innerText = displayLabel || "";
-                document.getElementById('headerExpiryTag').innerText = s.expiryDate ? `📅 ${s.expiryDate}` : '📅 Active';
-
-                // پشکنینا مۆلەتێ (Subscription Check)
-                if (s.expiryDate && isSubscriptionExpired(s.expiryDate)) {
-                    document.getElementById('expClinicLabel').innerText = `${clinicDisplayName} (${s.expiryDate})`;
-                    document.getElementById('expiredScreen').style.display = 'flex';
-                } else {
-                    document.getElementById('expiredScreen').style.display = 'none';
-                }
+                document.getElementById('headerClinicCode').innerText = displayLabel;
             });
 
             onValue(patientsRef, (snapshot) => {
@@ -984,10 +1053,11 @@
             onValue(callSignalRef, (snapshot) => {
                 const signal = snapshot.val();
                 if (signal && signal.timestamp > lastCallTimestamp && lastCallTimestamp !== 0) {
-                    if (currentRole === 'sec') {
+                    if (currentRole === 'secretary') {
+                        const t = translations[currentLang];
                         playBellSound();
                         const banner = document.getElementById('callAlert');
-                        document.getElementById('callAlertText').innerText = `🔔 (${signal.queue}): "${signal.name}" -> Room!`;
+                        document.getElementById('callAlertText').innerText = `🔔 (${signal.queue}): "${signal.name}" -> ${t.callRoomMsg}`;
                         banner.style.display = 'flex';
                     }
                 }
@@ -995,120 +1065,81 @@
             });
         }
 
-        onAuthStateChanged(auth, (user) => {
-            if (user && user.email) {
-                const match = user.email.match(/^(sec|doc)_([a-f0-9]+)@clinic\.app$/);
-                if (match) {
-                    currentRole = match[1];
-                    currentClinicKey = match[2];
-                    const savedLabel = user.displayName || localStorage.getItem(`label_${currentClinicKey}`) || currentClinicRawName;
-                    connectToClinicDatabase(currentClinicKey, savedLabel);
-                    showMainApp();
-                    return;
-                }
-            }
-            document.getElementById('expiredScreen').style.display = 'none';
-            showLoginScreen();
-        });
-
-        let pendingNewClinicHex = null;
-        let pendingNewClinicRaw = null;
-
         window.handleLogin = async function(e) {
             e.preventDefault();
+            unlockAudio();
             const t = translations[currentLang];
             const rawInput = document.getElementById('loginClinicId').value.trim();
+            const safeKey = makeFirebaseSafeKey(rawInput);
             const pass = document.getElementById('loginPassword').value.trim();
             const errBox = document.getElementById('loginError');
+            const succBox = document.getElementById('loginSuccess');
             const btn = document.getElementById('loginSubmitBtn');
 
-            const hexKey = encodeClinicToHexKey(rawInput);
-            if (!hexKey) return;
+            succBox.style.display = 'none';
+            if (!safeKey) {
+                errBox.innerText = t.errInvalidLogin;
+                errBox.style.display = 'block';
+                return;
+            }
 
-            const authEmail = `${selectedLoginRole}_${hexKey}@clinic.app`;
             btn.disabled = true;
-
             try {
-                await signInWithEmailAndPassword(auth, authEmail, pass);
-                localStorage.setItem('last_clinic_name', rawInput);
-                localStorage.setItem(`label_${hexKey}`, rawInput);
-                errBox.style.display = 'none';
-                document.getElementById('loginPassword').value = '';
-            } catch (error) {
-                if ((error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') && pass === '112233') {
-                    pendingNewClinicHex = hexKey;
-                    pendingNewClinicRaw = rawInput;
-                    document.getElementById('initClinicName').value = rawInput;
-                    document.getElementById('setupError').style.display = 'none';
-                    document.getElementById('firstSetupModal').style.display = 'flex';
+                const snap = await get(ref(db, `clinics/${safeKey}/settings`));
+                const settings = snap.val() || {};
+                const secPass = settings.secPass ? String(settings.secPass) : "1122";
+                const docPass = settings.docPass ? String(settings.docPass) : "9988";
+
+                if (pass === secPass || pass === docPass) {
+                    currentClinicKey = safeKey;
+                    currentClinicRawName = rawInput;
+                    currentRole = (pass === secPass) ? 'secretary' : 'doctor';
+                    doctorSubTab = 'doctor';
+                    sessionStorage.setItem('clinic_key', currentClinicKey);
+                    sessionStorage.setItem('clinic_raw_name', currentClinicRawName);
+                    sessionStorage.setItem('clinic_role', currentRole);
+
                     errBox.style.display = 'none';
+                    document.getElementById('loginPassword').value = '';
+                    connectToClinicDatabase(currentClinicKey, currentClinicRawName);
+                    checkAuth();
+
+                    if (!settings.isInitialized) {
+                        document.getElementById('initClinicName').value = rawInput;
+                        document.getElementById('firstSetupModal').style.display = 'flex';
+                    }
                 } else {
                     errBox.innerText = t.errInvalidLogin;
                     errBox.style.display = 'block';
                 }
-            } finally {
-                btn.disabled = false;
-            }
-        };
-
-        window.registerNewClinicOnServer = async function(e) {
-            e.preventDefault();
-            const cName = document.getElementById('initClinicName').value.trim();
-            const sPass = document.getElementById('initSecPass').value.trim();
-            const dPass = document.getElementById('initDocPass').value.trim();
-            const errBox = document.getElementById('setupError');
-            const btn = document.getElementById('saveSetupBtn');
-
-            if (!pendingNewClinicHex) return;
-            btn.disabled = true;
-
-            try {
-                const secEmail = `sec_${pendingNewClinicHex}@clinic.app`;
-                const docEmail = `doc_${pendingNewClinicHex}@clinic.app`;
-
-                const docCred = await createUserWithEmailAndPassword(secondaryAuth, docEmail, dPass);
-                await updateProfile(docCred.user, {
-                    displayName: `${cName} (نوژدار / Doctor)`
-                });
-                await signOut(secondaryAuth);
-
-                const secCred = await createUserWithEmailAndPassword(auth, secEmail, sPass);
-                await updateProfile(secCred.user, {
-                    displayName: `${cName} (سکرتێر / Secretary)`
-                });
-
-                localStorage.setItem('last_clinic_name', pendingNewClinicRaw);
-                localStorage.setItem(`label_${pendingNewClinicHex}`, cName);
-
-                // دانانا ١٤ ڕۆژێن تاقیکرنێ ب شێوەیەکێ خۆکار
-                const trialExpiry = getFutureDateISO(14);
-
-                await set(ref(db, `clinics/${pendingNewClinicHex}/settings`), {
-                    clinicName: cName,
-                    clinicSub: "Medical Record",
-                    expiryDate: trialExpiry
-                });
-
-                await set(ref(db, `admin_index/${pendingNewClinicHex}`), {
-                    clinicName: cName,
-                    loginKey: pendingNewClinicRaw,
-                    secEmail: secEmail,
-                    docEmail: docEmail,
-                    expiryDate: trialExpiry,
-                    createdAt: new Date().toISOString()
-                });
-
-                document.getElementById('firstSetupModal').style.display = 'none';
             } catch (err) {
-                errBox.innerText = "❌ ئەڤ ناڤێ کلینیکێ بەری نها هاتیە تۆمارکرن! ناڤەکێ دی هەلبژێرە یان پاسوۆردێ خۆ یێ دروست بنڤیسە.";
+                errBox.innerText = "Network Error";
                 errBox.style.display = 'block';
             } finally {
                 btn.disabled = false;
             }
         };
 
+        window.saveFirstTimeSetup = async function(e) {
+            e.preventDefault();
+            if (!settingsRef) return;
+            const cName = document.getElementById('initClinicName').value.trim();
+            const sPass = document.getElementById('initSecPass').value.trim();
+            const dPass = document.getElementById('initDocPass').value.trim();
+            const rPin = document.getElementById('initRecoveryPin').value.trim();
+
+            await update(settingsRef, {
+                clinicName: cName,
+                secPass: sPass,
+                docPass: dPass,
+                recoveryPin: rPin,
+                isInitialized: true
+            });
+            document.getElementById('firstSetupModal').style.display = 'none';
+        };
+
         window.switchDoctorTab = function(tab) {
-            if (currentRole !== 'doc') return;
+            if (currentRole !== 'doctor') return;
             doctorSubTab = tab;
             document.getElementById('btnSwitchDoc').classList.toggle('active', tab === 'doctor');
             document.getElementById('btnSwitchSecView').classList.toggle('active', tab === 'sec-readonly');
@@ -1126,37 +1157,37 @@
             updateUI();
         };
 
-        function showMainApp() {
+        function checkAuth() {
             const t = translations[currentLang];
-            document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('mainApp').style.display = 'block';
-            
-            if (currentRole === 'sec') {
-                document.getElementById('activeRoleBadge').innerText = t.secBadge;
-                document.getElementById('doctorViewSwitcher').style.display = 'none';
-                document.getElementById('secretaryView').style.display = 'block';
-                document.getElementById('doctorView').style.display = 'none';
-                document.getElementById('revenueCard').style.display = 'none';
-                document.getElementById('secFormCard').style.display = 'block';
-                document.getElementById('secMainGrid').classList.remove('single-col');
-                document.getElementById('docReadonlyNotice').style.display = 'none';
+            if (currentClinicKey && (currentRole === 'secretary' || currentRole === 'doctor')) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                
+                if (currentRole === 'secretary') {
+                    document.getElementById('activeRoleBadge').innerText = t.secBadge;
+                    document.getElementById('doctorViewSwitcher').style.display = 'none';
+                    document.getElementById('secretaryView').style.display = 'block';
+                    document.getElementById('doctorView').style.display = 'none';
+                    document.getElementById('revenueCard').style.display = 'none';
+                    
+                    document.getElementById('secFormCard').style.display = 'block';
+                    document.getElementById('secMainGrid').classList.remove('single-col');
+                    document.getElementById('docReadonlyNotice').style.display = 'none';
+                } else {
+                    document.getElementById('activeRoleBadge').innerText = t.docBadge;
+                    document.getElementById('doctorViewSwitcher').style.display = 'flex';
+                    document.getElementById('revenueCard').style.display = 'flex';
+                    switchDoctorTab(doctorSubTab);
+                }
             } else {
-                document.getElementById('activeRoleBadge').innerText = t.docBadge;
-                document.getElementById('doctorViewSwitcher').style.display = 'flex';
-                document.getElementById('revenueCard').style.display = 'flex';
-                switchDoctorTab(doctorSubTab);
+                document.getElementById('loginScreen').style.display = 'flex';
+                document.getElementById('mainApp').style.display = 'none';
             }
-        }
-
-        function showLoginScreen() {
-            document.getElementById('loginScreen').style.display = 'flex';
-            document.getElementById('mainApp').style.display = 'none';
         }
 
         window.openClinicSettings = function() {
             document.getElementById('setClinicName').value = clinicDisplayName;
             document.getElementById('setClinicSub').value = clinicSubtitle;
-            document.getElementById('setNewMyPass').value = '';
             document.getElementById('clinicSettingsModal').style.display = 'flex';
         };
 
@@ -1164,49 +1195,82 @@
             document.getElementById('clinicSettingsModal').style.display = 'none';
         };
 
-        window.saveClinicSettings = async function(e) {
+        window.saveClinicSettings = function(e) {
             e.preventDefault();
             if (!settingsRef) return;
-            const newName = document.getElementById('setClinicName').value.trim();
-            const newSub = document.getElementById('setClinicSub').value.trim() || "Medical Record";
-            const newPass = document.getElementById('setNewMyPass').value.trim();
-
-            await update(settingsRef, {
-                clinicName: newName,
-                clinicSub: newSub
+            update(settingsRef, {
+                clinicName: document.getElementById('setClinicName').value.trim(),
+                clinicSub: document.getElementById('setClinicSub').value.trim() || "Medical Record"
             });
-            await update(ref(db, `admin_index/${currentClinicKey}`), {
-                clinicName: newName
-            });
-            localStorage.setItem(`label_${currentClinicKey}`, newName);
-
-            if (auth.currentUser) {
-                const roleLabel = currentRole === 'sec' ? 'سکرتێر / Secretary' : 'نوژدار / Doctor';
-                await updateProfile(auth.currentUser, {
-                    displayName: `${newName} (${roleLabel})`
-                });
-
-                if (newPass) {
-                    try {
-                        await updatePassword(auth.currentUser, newPass);
-                        alert("✅ پاسوۆردێ تە ل سەر سێرڤەری هاتە گۆهۆڕین!");
-                    } catch (err) {
-                        alert("⚠️ بۆ گۆهۆڕینا پاسوۆردی، دەرکەڤە و دووبارە بچۆ ژۆر پاشان بگهۆڕە.");
-                    }
-                }
-            }
             closeClinicSettings();
         };
 
-        window.handleLogout = async function() {
-            await signOut(auth);
-            currentClinicKey = null;
-            currentRole = null;
-            doctorSubTab = 'doctor';
-            patientsList = [];
-            document.getElementById('expiredScreen').style.display = 'none';
+        window.openForgotModal = function() {
+            document.getElementById('resetError').style.display = 'none';
+            document.getElementById('resetClinicId').value = document.getElementById('loginClinicId').value;
+            document.getElementById('masterPinInput').value = '';
+            document.getElementById('newPassInput').value = '';
+            document.getElementById('forgotModal').style.display = 'flex';
         };
 
+        window.closeForgotModal = function() {
+            document.getElementById('forgotModal').style.display = 'none';
+        };
+
+        window.handleResetPassword = async function(e) {
+            e.preventDefault();
+            const t = translations[currentLang];
+            const rawInput = document.getElementById('resetClinicId').value.trim();
+            const safeKey = makeFirebaseSafeKey(rawInput);
+            const roleToReset = document.getElementById('resetRoleSelect').value;
+            const inputPin = document.getElementById('masterPinInput').value.trim();
+            const newPass = document.getElementById('newPassInput').value.trim();
+            const errBox = document.getElementById('resetError');
+
+            if (!safeKey) {
+                errBox.innerText = t.errInvalidLogin;
+                errBox.style.display = 'block';
+                return;
+            }
+
+            const targetSettingsRef = ref(db, `clinics/${safeKey}/settings`);
+            const snap = await get(targetSettingsRef);
+            const settings = snap.val() || {};
+            const validRecoveryPin = settings.recoveryPin ? String(settings.recoveryPin) : "2026";
+
+            if (inputPin !== validRecoveryPin) {
+                errBox.innerText = t.errInvalidPin;
+                errBox.style.display = 'block';
+                return;
+            }
+
+            if (roleToReset === 'secretary') {
+                await update(targetSettingsRef, { secPass: newPass });
+            } else {
+                await update(targetSettingsRef, { docPass: newPass });
+            }
+
+            closeForgotModal();
+            document.getElementById('loginError').style.display = 'none';
+            document.getElementById('loginClinicId').value = rawInput;
+            const succBox = document.getElementById('loginSuccess');
+            succBox.innerText = t.succPassChanged;
+            succBox.style.display = 'block';
+        };
+
+        window.handleLogout = function() {
+            currentClinicKey = null;
+            currentClinicRawName = null;
+            currentRole = null;
+            doctorSubTab = 'doctor';
+            sessionStorage.removeItem('clinic_key');
+            sessionStorage.removeItem('clinic_raw_name');
+            sessionStorage.removeItem('clinic_role');
+            patientsList = [];
+            checkAuth();
+        };
+
+        // Date Functions
         function getTodayGB() { return new Date().toLocaleDateString('en-GB'); }
         function getTodayISO() {
             const d = new Date();
@@ -1266,6 +1330,34 @@
             return patientsList.filter(p => p.date === selectedDateGB);
         }
 
+        // پشکنینا ئۆتۆماتیکی کا نەخۆش بەرێ هاتییە (مراجع)
+        window.checkReturningPatient = function() {
+            const t = translations[currentLang];
+            const phoneInput = document.getElementById('pPhone').value.trim();
+            const alertBox = document.getElementById('returningAlert');
+            const alertText = document.getElementById('returningAlertText');
+
+            if (phoneInput.length < 7 || editingPatientKey) {
+                alertBox.style.display = 'none';
+                return;
+            }
+
+            const prevVisits = patientsList.filter(p => p.phone === phoneInput);
+            if (prevVisits.length > 0) {
+                const last = prevVisits[prevVisits.length - 1];
+                alertText.innerText = `⚠️ ${t.returningMsg} (${prevVisits.length} ${t.timesWord} - ${last.date})`;
+                alertBox.style.display = 'flex';
+            } else {
+                alertBox.style.display = 'none';
+            }
+        };
+
+        window.applyFollowupAuto = function() {
+            document.getElementById('pType').value = 'followup';
+            autoSetFee();
+            document.getElementById('returningAlert').style.display = 'none';
+        };
+
         window.updateUI = function() {
             const t = translations[currentLang];
             const dateFiltered = getDateFilteredPatients();
@@ -1295,14 +1387,17 @@
                 secList.innerHTML = `<p style="color:#64748b;">${t.noPatientsMsg}</p>`;
             }
 
-            const isReadOnlyDoctor = (currentRole === 'doc');
+            const isReadOnlyDoctor = (currentRole === 'doctor');
 
             searchedList.forEach(p => {
+                const safeName = escapeHTML(p.name);
+                const safePhone = escapeHTML(p.phone);
+                const safeAge = escapeHTML(p.age);
                 const feeBadge = Number(p.fee) > 0 
                     ? `<span class="badge badge-fee">${Number(p.fee).toLocaleString('en-US')} ${t.currency}</span>` 
                     : `<span class="badge badge-status">${t.freeText}</span>`;
 
-                const dateTag = filterMode === 'all' ? ` | 📅 ${p.date}` : '';
+                const dateTag = filterMode === 'all' ? ` | 📅 ${escapeHTML(p.date)}` : '';
 
                 const editDeleteBtns = isReadOnlyDoctor ? '' : `
                     <button class="btn btn-edit" onclick="editPatient('${p.firebaseKey}')">✏️</button>
@@ -1312,14 +1407,14 @@
                 secList.innerHTML += `
                     <div class="patient-item ${p.type === 'urgent' ? 'urgent' : ''} ${p.status === 'in-room' ? 'in-room' : ''} ${p.status === 'done' ? 'done' : ''}">
                         <div>
-                            <strong class="clickable-name" onclick="openPatientProfile('${p.firebaseKey}')">${p.queue}. ${p.name}</strong> ${getTypeBadge(p.type)} ${feeBadge}
+                            <strong class="clickable-name" onclick="openPatientProfile('${p.firebaseKey}')">${p.queue}. ${safeName}</strong> ${getTypeBadge(p.type)} ${feeBadge}
                             <div style="font-size:0.85rem; color:#64748b; margin-top:4px;">
-                                📱 ${p.phone} | ${t.pAgeLabel} ${p.age} | <b>${getStatusText(p.status)}</b>${dateTag}
+                                📱 ${safePhone} | ${t.pAgeLabel} ${safeAge} | <b>${getStatusText(p.status)}</b>${dateTag}
                             </div>
                         </div>
                         <div style="display:flex; gap:5px; flex-wrap:wrap;">
                             <button class="btn btn-profile" onclick="openPatientProfile('${p.firebaseKey}')">${t.profileBtn}</button>
-                            <button class="btn btn-whatsapp" onclick="sendWhatsApp('${p.phone}', '${p.name}', ${p.queue}, '${p.date}')">${t.waBtn}</button>
+                            <button class="btn btn-whatsapp" onclick="sendWhatsApp('${p.firebaseKey}')">${t.waBtn}</button>
                             ${editDeleteBtns}
                             ${p.status === 'done' ? `<button class="btn btn-print" onclick="printMedicalFile('${p.firebaseKey}')">🖨️</button>` : ''}
                         </div>
@@ -1330,7 +1425,7 @@
                     docList.innerHTML += `
                         <div class="patient-item ${p.type === 'urgent' ? 'urgent' : ''} ${p.status === 'in-room' ? 'in-room' : ''}">
                             <div>
-                                <strong class="clickable-name" onclick="openPatientProfile('${p.firebaseKey}')">${p.queue}. ${p.name}</strong> ${getTypeBadge(p.type)}
+                                <strong class="clickable-name" onclick="openPatientProfile('${p.firebaseKey}')">${p.queue}. ${safeName}</strong> ${getTypeBadge(p.type)}
                                 <div style="font-size:0.8rem; color:#64748b;">${getStatusText(p.status)}${dateTag}</div>
                             </div>
                             <div style="display:flex; gap:6px;">
@@ -1350,7 +1445,7 @@
 
         window.savePatient = function(e) {
             e.preventDefault();
-            if (!patientsRef || !currentClinicKey || currentRole !== 'sec') return;
+            if (!patientsRef || !currentClinicKey || currentRole !== 'secretary') return;
 
             const patientData = {
                 name: document.getElementById('pName').value.trim(),
@@ -1367,10 +1462,12 @@
             } else {
                 const today = getTodayGB();
                 const todayPatients = patientsList.filter(p => p.date === today);
+                // چاککرنا ژمارا نۆبەتێ دا دووبارە نەبیت پشتی ژێبرنێ
+                const maxQueue = todayPatients.reduce((max, p) => Math.max(max, Number(p.queue) || 0), 0);
                 const newPatientRef = push(patientsRef);
                 set(newPatientRef, {
                     id: Math.floor(1000 + Math.random() * 9000),
-                    queue: todayPatients.length + 1,
+                    queue: maxQueue + 1,
                     ...patientData,
                     status: 'waiting',
                     diagnosis: '',
@@ -1380,12 +1477,13 @@
                 });
                 document.getElementById('patientForm').reset();
                 document.getElementById('pFee').value = 25000;
+                document.getElementById('returningAlert').style.display = 'none';
                 setFilterToday();
             }
         };
 
         window.editPatient = function(key) {
-            if (currentRole !== 'sec') return;
+            if (currentRole !== 'secretary') return;
             const t = translations[currentLang];
             const p = patientsList.find(x => x.firebaseKey === key);
             if (!p) return;
@@ -1397,6 +1495,7 @@
             document.getElementById('pPhone').value = p.phone;
             document.getElementById('pType').value = p.type;
             document.getElementById('pFee').value = p.fee;
+            document.getElementById('returningAlert').style.display = 'none';
 
             document.getElementById('secFormCard').classList.add('editing-mode');
             document.getElementById('formTitle').innerText = `${t.editPatientTitle}: ${p.name}`;
@@ -1415,6 +1514,7 @@
             editingPatientKey = null;
             document.getElementById('patientForm').reset();
             document.getElementById('pFee').value = 25000;
+            document.getElementById('returningAlert').style.display = 'none';
             
             document.getElementById('secFormCard').classList.remove('editing-mode');
             document.getElementById('formTitle').innerText = t.addPatientTitle;
@@ -1428,7 +1528,7 @@
         };
 
         window.deletePatient = function(key) {
-            if (currentRole !== 'sec') return;
+            if (currentRole !== 'secretary') return;
             const t = translations[currentLang];
             if (confirm(t.confirmDelete)) {
                 if (editingPatientKey === key) cancelEdit();
@@ -1455,25 +1555,25 @@
                     <div class="visit-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
                             <div>
-                                <strong>📅 ${v.date}</strong> 
-                                <span class="badge badge-status">#${v.id}</span>
+                                <strong>📅 ${escapeHTML(v.date)}</strong> 
+                                <span class="badge badge-status">#${escapeHTML(v.id)}</span>
                                 ${getTypeBadge(v.type)}
                                 <span class="badge badge-fee">${feeText}</span>
                             </div>
                             <button class="btn btn-print" onclick="printMedicalFile('${v.firebaseKey}')">${t.printBtn}</button>
                         </div>
-                        <p style="margin:5px 0;"><strong>🩺 ${t.diagLabel}</strong> ${v.diagnosis || '-'}</p>
-                        <pre style="font-family:inherit; background:#f8fafc; padding:8px; border-radius:6px; margin:4px 0; white-space:pre-wrap; font-size:0.9rem;">${v.meds || '-'}</pre>
-                        ${v.notes ? `<p style="margin:5px 0; font-size:0.9rem; color:#475569;"><strong>📝</strong> ${v.notes}</p>` : ''}
+                        <p style="margin:5px 0;"><strong>🩺 ${t.diagLabel}</strong> ${escapeHTML(v.diagnosis) || '-'}</p>
+                        <pre style="font-family:inherit; background:#f8fafc; padding:8px; border-radius:6px; margin:4px 0; white-space:pre-wrap; font-size:0.9rem;">${escapeHTML(v.meds) || '-'}</pre>
+                        ${v.notes ? `<p style="margin:5px 0; font-size:0.9rem; color:#475569;"><strong>📝</strong> ${escapeHTML(v.notes)}</p>` : ''}
                     </div>
                 `;
             });
 
             document.getElementById('modalBody').innerHTML = `
                 <div class="profile-summary">
-                    <div><strong>${t.pNameLabel}</strong><br>${patient.name}</div>
-                    <div><strong>${t.pAgeLabel}</strong><br>${patient.age}</div>
-                    <div><strong>${t.pPhoneLabel}</strong><br>${patient.phone}</div>
+                    <div><strong>${t.pNameLabel}</strong><br>${escapeHTML(patient.name)}</div>
+                    <div><strong>${t.pAgeLabel}</strong><br>${escapeHTML(patient.age)}</div>
+                    <div><strong>${t.pPhoneLabel}</strong><br>${escapeHTML(patient.phone)}</div>
                     <div><strong>${t.historyBtn}:</strong><br>${allVisits.length}</div>
                 </div>
                 ${visitsHtml}
@@ -1486,6 +1586,7 @@
         };
 
         window.callNextPatient = function() {
+            unlockAudio();
             const currentPool = getDateFilteredPatients();
             let next = currentPool.find(p => p.status === 'waiting' && p.type === 'urgent') || 
                        currentPool.find(p => p.status === 'waiting');
@@ -1516,6 +1617,8 @@
             document.getElementById('noActivePatient').style.display = 'none';
             document.getElementById('activePatientPanel').style.display = 'block';
             document.getElementById('docPName').innerText = `${p.queue}. ${p.name}`;
+            // نیشاندانا تاگێ مراجعێ / نوو / بلەز ل سەر شاشەیا دختۆری
+            document.getElementById('docPTypeBadge').innerHTML = getTypeBadge(p.type);
             document.getElementById('docPId').innerText = `#${p.id}`;
             document.getElementById('docPDetails').innerText = `${p.age} | ${p.phone} | ${p.date}`;
             document.getElementById('docHistoryBtn').onclick = () => openPatientProfile(key);
@@ -1551,31 +1654,37 @@
             document.getElementById('printClinicSub').innerText = clinicSubtitle;
 
             document.getElementById('printContent').innerHTML = `
-                <p><strong>${t.pNameLabel}</strong> ${p.name} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>ID:</strong> #${p.id}</p>
-                <p><strong>${t.pAgeLabel}</strong> ${p.age} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Date:</strong> ${p.date}</p>
+                <p><strong>${t.pNameLabel}</strong> ${escapeHTML(p.name)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>ID:</strong> #${escapeHTML(p.id)}</p>
+                <p><strong>${t.pAgeLabel}</strong> ${escapeHTML(p.age)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Date:</strong> ${escapeHTML(p.date)} &nbsp;&nbsp;|&nbsp;&nbsp; ${getTypeBadge(p.type)}</p>
                 <hr>
                 <h3>${t.diagLabel}</h3>
-                <p style="font-size:1.1rem;">${diag || '-'}</p>
+                <p style="font-size:1.1rem;">${escapeHTML(diag) || '-'}</p>
                 <h3>${t.prescLabel}</h3>
-                <pre style="font-family:inherit; font-size:1.05rem; white-space:pre-wrap;">${meds || '-'}</pre>
+                <pre style="font-family:inherit; font-size:1.05rem; white-space:pre-wrap;">${escapeHTML(meds) || '-'}</pre>
                 <h3>${t.notesLabel}</h3>
-                <p>${notes || '-'}</p>
+                <p>${escapeHTML(notes) || '-'}</p>
+                <div class="print-footer">
+                    <div><strong>${escapeHTML(clinicDisplayName)}</strong></div>
+                    <div><strong>${t.docSigLabel}</strong> _________________</div>
+                </div>
             `;
             document.getElementById('printArea').style.display = 'block';
             window.print();
             document.getElementById('printArea').style.display = 'none';
         };
 
-        window.sendWhatsApp = function(phone, name, queue, date) {
-            let cleanPhone = phone.replace(/\D/g, '');
+        window.sendWhatsApp = function(key) {
+            const p = patientsList.find(x => x.firebaseKey === key);
+            if (!p) return;
+            let cleanPhone = String(p.phone).replace(/\D/g, '');
             if (cleanPhone.startsWith('0')) cleanPhone = '964' + cleanPhone.substring(1);
             let msg = "";
             if (currentLang === 'ar') {
-                msg = `مرحباً ${name}،\nتم تسجيل اسمك في (${clinicDisplayName}).\n🔢 رقم الدور: ${queue}\n📅 التاريخ: ${date}\nنتمنى لك الشفاء العاجل.`;
+                msg = `مرحباً ${p.name}،\nتم تسجيل اسمك في (${clinicDisplayName}).\n🔢 رقم الدور: ${p.queue}\n📅 التاريخ: ${p.date}\nنتمنى لك الشفاء العاجل.`;
             } else if (currentLang === 'en') {
-                msg = `Hello ${name},\nYour appointment is registered at (${clinicDisplayName}).\n🔢 Queue Number: ${queue}\n📅 Date: ${date}\nWishing you good health.`;
+                msg = `Hello ${p.name},\nYour appointment is registered at (${clinicDisplayName}).\n🔢 Queue Number: ${p.queue}\n📅 Date: ${p.date}\nWishing you good health.`;
             } else {
-                msg = `سلاڤ کاک/خاتین ${name}،\nناڤێ تە ل (${clinicDisplayName}) هاتە تۆمارکرن.\n🔢 ژمارا نۆبەتا تە: ${queue}\n📅 ڕێکەفت: ${date}\nهیڤیا سلامەتیێ بۆ تە دخوازین.`;
+                msg = `سلاڤ کاک/خاتین ${p.name}،\nناڤێ تە ل (${clinicDisplayName}) هاتە تۆمارکرن.\n🔢 ژمارا نۆبەتا تە: ${p.queue}\n📅 ڕێکەفت: ${p.date}\nهیڤیا سلامەتیێ بۆ تە دخوازین.`;
             }
             window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
         };
@@ -1590,18 +1699,23 @@
         };
 
         function playBellSound() {
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(880, ctx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.6);
-            gain.gain.setValueAtTime(0.5, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(ctx.currentTime + 0.6);
+            try {
+                const ctx = sharedAudioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                if (ctx.state === 'suspended') ctx.resume();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.6);
+                gain.gain.setValueAtTime(0.5, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.6);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.6);
+            } catch (e) {
+                console.warn('Audio playback blocked:', e);
+            }
         }
 
         function getTypeBadge(type) {
@@ -1618,6 +1732,10 @@
             return t.statusWaiting;
         }
 
+        if (currentClinicKey && currentRole) {
+            connectToClinicDatabase(currentClinicKey, currentClinicRawName);
+        }
+        checkAuth();
         setLanguage(currentLang);
     </script>
 </body>
