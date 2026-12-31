@@ -196,6 +196,7 @@
         .badge-urgent { background: #fee2e2; color: #b91c1c; }
         .badge-status { background: #e2e8f0; color: #334155; }
         .badge-fee { background: #dcfce7; color: #15803d; }
+        .badge-returning { background: #ede9fe; color: #5b21b6; }
 
         .alert-banner {
             background: #fef08a; border: 2px solid #eab308; color: #854d0e;
@@ -344,19 +345,19 @@
             <div class="stats-grid">
                 <div class="stat-card blue">
                     <span class="stat-title" id="lblTotalStat">-</span>
-                    <span class="stat-value" id="statTotalToday">0</span>
+                    <span class="stat-value" id="statTotalToday">٠</span>
                 </div>
                 <div class="stat-card orange">
                     <span class="stat-title" data-i18n="statWaiting">⏳ ل هیڤیێ نە</span>
-                    <span class="stat-value" id="statWaitingToday">0</span>
+                    <span class="stat-value" id="statWaitingToday">٠</span>
                 </div>
                 <div class="stat-card">
                     <span class="stat-title" data-i18n="statDone">✅ پشکنینێن تەمامبوویی</span>
-                    <span class="stat-value" id="statDoneToday">0</span>
+                    <span class="stat-value" id="statDoneToday">٠</span>
                 </div>
                 <div class="stat-card green" id="revenueCard" style="display:none;">
                     <span class="stat-title" id="lblRevStat">-</span>
-                    <span class="stat-value" id="statRevenueToday">0</span>
+                    <span class="stat-value" id="statRevenueToday">٠</span>
                 </div>
             </div>
 
@@ -373,7 +374,7 @@
                         <form id="patientForm" onsubmit="savePatient(event)">
                             <div class="form-group">
                                 <label data-i18n="pNameLabel">ناڤێ سیانی یێ نەخۆشی:</label>
-                                <input type="text" id="pName" required>
+                                <input type="text" id="pName" oninput="checkReturningPatient(); autoSetFee();" required>
                             </div>
                             <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
                                 <div class="form-group">
@@ -390,7 +391,7 @@
                             </div>
                             <div class="form-group">
                                 <label data-i18n="pPhoneLabel">ژمارا موبایلێ (واتسئەپ):</label>
-                                <input type="tel" id="pPhone" oninput="checkReturningPatient()" required placeholder="0750XXXXXXX">
+                                <input type="tel" id="pPhone" oninput="checkReturningPatient(); autoSetFee();" required placeholder="0750XXXXXXX">
                                 <div id="returningAlert" class="returning-alert">
                                     <span id="returningAlertText"></span>
                                     <button type="button" class="btn btn-warning" style="width:auto; padding:4px 10px; font-size:0.8rem;" onclick="applyFollowupAuto()" data-i18n="markFollowupBtn">بکە پێداچوون</button>
@@ -409,6 +410,14 @@
                                     <label data-i18n="pFeeLabel">بهایێ پشکنینێ (دینار):</label>
                                     <input type="number" id="pFee" value="25000" step="1000" min="0" required>
                                 </div>
+                            </div>
+                            <div class="form-group" id="followupWindowGroup" style="display:none;">
+                                <label data-i18n="followupLimitLabel">ماوەیێ پێداچوونێ (بۆ پارەنەدانێ):</label>
+                                <select id="pFollowupDays" onchange="autoSetFee()">
+                                    <option value="7" data-i18n="days7Opt">٧ رۆژ (حەفتیەک)</option>
+                                    <option value="10" data-i18n="days10Opt">١٠ رۆژ</option>
+                                </select>
+                                <div id="followupFeeNote" style="font-size:0.8rem; margin-top:4px; font-weight:bold;"></div>
                             </div>
                             <button type="submit" id="submitBtn" class="btn btn-primary" data-i18n="registerBtn">تۆمارکرن د داتابەیسی دا</button>
                             <button type="button" id="cancelEditBtn" class="btn btn-cancel" style="display:none;" onclick="cancelEdit()" data-i18n="cancelEditBtn">✖ پەشیمانبوون</button>
@@ -451,6 +460,7 @@
                                     <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                                         <h3 style="margin:0; color:var(--primary);" id="docPName">-</h3>
                                         <span id="docPTypeBadge"></span>
+                                        <span class="badge badge-returning" id="docReturningBadge" style="display:none;"></span>
                                     </div>
                                     <div style="display:flex; gap:6px; align-items:center;">
                                         <button type="button" class="btn btn-profile" id="docHistoryBtn" data-i18n="historyBtn">📜 سەرەدانێن بەرێ</button>
@@ -593,6 +603,12 @@
                 typeFollowup: "پێداچوون (مراجعة)",
                 typeUrgent: "حالەتێ بلەز (Urgent)",
                 pFeeLabel: "بهایێ پشکنینێ (دینار):",
+                followupLimitLabel: "ماوەیێ پێداچوونێ (بۆ پارەنەدانێ):",
+                days7Opt: "٧ رۆژ (حەفتیەک)",
+                days10Opt: "١٠ رۆژ",
+                followupExpiredMsg: "⚠️ {days} رۆژ بورینە ژ دویماهی سەرەدانێ ({limit} رۆژ). دێ دوبارە پارەی دەت.",
+                followupValidMsg: "✅ د ناڤ ماوەیێ {limit} رۆژان دایە ({days} رۆژ بورینە).",
+                returningBadge: "↩️ بەری نوکە هاتیە ({count})",
                 registerBtn: "تۆمارکرن د داتابەیسی دا",
                 updateBtn: "💾 خەزنکرنا گۆهۆڕینان",
                 cancelEditBtn: "✖ پەشیمانبوون",
@@ -674,6 +690,12 @@
                 typeFollowup: "مراجعة (Follow-up)",
                 typeUrgent: "حالة طارئة (Urgent)",
                 pFeeLabel: "أجور الكشفية (دينار):",
+                followupLimitLabel: "مدة المراجعة المجانية:",
+                days7Opt: "٧ أيام (أسبوع)",
+                days10Opt: "١٠ أيام",
+                followupExpiredMsg: "⚠️ مرّ {days} يوماً منذ آخر زيارة (الحد {limit} أيام). يدفع الأجور مجدداً.",
+                followupValidMsg: "✅ ضمن مدة الـ {limit} أيام ({days} يوماً).",
+                returningBadge: "↩️ زار العيادة سابقاً ({count})",
                 registerBtn: "تسجيل في قاعدة البيانات",
                 updateBtn: "💾 حفظ التعديلات",
                 cancelEditBtn: "✖ إلغاء",
@@ -755,6 +777,12 @@
                 typeFollowup: "Follow-up",
                 typeUrgent: "Urgent",
                 pFeeLabel: "Consultation Fee (IQD):",
+                followupLimitLabel: "Free Follow-up Window:",
+                days7Opt: "7 Days (1 Week)",
+                days10Opt: "10 Days",
+                followupExpiredMsg: "⚠️ {days} days passed since last visit ({limit}-day limit). Fee applies again.",
+                followupValidMsg: "✅ Within {limit}-day limit ({days} days passed).",
+                returningBadge: "↩️ Returning ({count})",
                 registerBtn: "Save to Database",
                 updateBtn: "💾 Save Changes",
                 cancelEditBtn: "✖ Cancel",
@@ -798,6 +826,14 @@
 
         let currentLang = localStorage.getItem('clinic_lang') || 'ku';
         let selectedLoginRole = 'secretary';
+
+        // گۆهۆڕینا ژماران بۆ ژمارێن عەرەبی (٠١٢٣٤٥٦٧٨٩) ل سەر زمانێ کوردی و عەرەبی
+        function toArabicDigits(value) {
+            const str = String(value ?? '');
+            if (currentLang === 'en') return str;
+            const arabicMap = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+            return str.replace(/\d/g, d => arabicMap[d]);
+        }
 
         window.selectLoginRole = function(role) {
             selectedLoginRole = role;
@@ -934,7 +970,7 @@
                         const t = translations[currentLang];
                         playBellSound();
                         const banner = document.getElementById('callAlert');
-                        document.getElementById('callAlertText').innerText = `🔔 (${signal.queue}): "${signal.name}" -> ${t.callRoomMsg}`;
+                        document.getElementById('callAlertText').innerText = `🔔 (${toArabicDigits(signal.queue)}): "${signal.name}" -> ${t.callRoomMsg}`;
                         banner.style.display = 'flex';
                     }
                 }
@@ -1096,6 +1132,25 @@
             const [y, m, d] = isoStr.split('-');
             return `${d}/${m}/${y}`;
         }
+        function parseGBDate(gbStr) {
+            if (!gbStr || typeof gbStr !== 'string') return null;
+            const parts = gbStr.split('/');
+            if (parts.length !== 3) return null;
+            const [d, m, y] = parts.map(Number);
+            if (!d || !m || !y) return null;
+            return new Date(y, m - 1, d);
+        }
+
+        function getPreviousVisits(name, phone, excludeKey = null) {
+            const cleanName = (name || '').trim().toLowerCase();
+            const cleanPhone = (phone || '').trim();
+            return patientsList.filter(p => {
+                if (excludeKey && p.firebaseKey === excludeKey) return false;
+                const phoneMatch = cleanPhone && p.phone && p.phone.trim() === cleanPhone;
+                const nameMatch = cleanName && p.name && p.name.trim().toLowerCase() === cleanName;
+                return phoneMatch || nameMatch;
+            });
+        }
 
         let filterMode = 'date';
         let selectedDateGB = getTodayGB();
@@ -1107,7 +1162,9 @@
                 document.getElementById('selectedDateLabel').innerText = t.allDaysBtn;
             } else {
                 const isToday = selectedDateGB === getTodayGB();
-                document.getElementById('selectedDateLabel').innerText = isToday ? `${t.todayBtn} (${selectedDateGB})` : selectedDateGB;
+                document.getElementById('selectedDateLabel').innerText = isToday
+                    ? `${t.todayBtn} (${toArabicDigits(selectedDateGB)})`
+                    : toArabicDigits(selectedDateGB);
             }
         }
 
@@ -1160,7 +1217,7 @@
             const prevVisits = patientsList.filter(p => p.phone === phoneInput);
             if (prevVisits.length > 0) {
                 const last = prevVisits[prevVisits.length - 1];
-                alertText.innerText = `⚠️ ${t.returningMsg} (${prevVisits.length} ${t.timesWord} - ${last.date})`;
+                alertText.innerText = `⚠️ ${t.returningMsg} (${toArabicDigits(prevVisits.length)} ${t.timesWord} - ${toArabicDigits(last.date)})`;
                 alertBox.style.display = 'flex';
             } else {
                 alertBox.style.display = 'none';
@@ -1185,10 +1242,10 @@
             document.getElementById('lblTotalStat').innerText = filterMode === 'all' ? t.statTotalAll : t.statTotalDay;
             document.getElementById('lblRevStat').innerText = filterMode === 'all' ? t.statRevAll : t.statRevDay;
 
-            document.getElementById('statTotalToday').innerText = total;
-            document.getElementById('statWaitingToday').innerText = waiting;
-            document.getElementById('statDoneToday').innerText = done;
-            document.getElementById('statRevenueToday').innerText = `${revenue.toLocaleString('en-US')} ${t.currency}`;
+            document.getElementById('statTotalToday').innerText = toArabicDigits(total);
+            document.getElementById('statWaitingToday').innerText = toArabicDigits(waiting);
+            document.getElementById('statDoneToday').innerText = toArabicDigits(done);
+            document.getElementById('statRevenueToday').innerText = `${toArabicDigits(revenue.toLocaleString('en-US'))} ${t.currency}`;
 
             const search = (document.getElementById('searchInput')?.value || '').toLowerCase();
             const secList = document.getElementById('secPatientList');
@@ -1209,10 +1266,15 @@
                 const safePhone = escapeHTML(p.phone);
                 const safeAge = escapeHTML(p.age);
                 const feeBadge = Number(p.fee) > 0 
-                    ? `<span class="badge badge-fee">${Number(p.fee).toLocaleString('en-US')} ${t.currency}</span>` 
+                    ? `<span class="badge badge-fee">${toArabicDigits(Number(p.fee).toLocaleString('en-US'))} ${t.currency}</span>` 
                     : `<span class="badge badge-status">${t.freeText}</span>`;
 
-                const dateTag = filterMode === 'all' ? ` | 📅 ${escapeHTML(p.date)}` : '';
+                const prevVisitsCount = getPreviousVisits(p.name, p.phone, p.firebaseKey).length;
+                const returningBadge = prevVisitsCount > 0
+                    ? `<span class="badge badge-returning">${t.returningBadge.replace('{count}', toArabicDigits(prevVisitsCount))}</span>`
+                    : '';
+
+                const dateTag = filterMode === 'all' ? ` | 📅 ${toArabicDigits(escapeHTML(p.date))}` : '';
 
                 const editDeleteBtns = isReadOnlyDoctor ? '' : `
                     <button class="btn btn-edit" onclick="editPatient('${p.firebaseKey}')">✏️</button>
@@ -1222,9 +1284,9 @@
                 secList.innerHTML += `
                     <div class="patient-item ${p.type === 'urgent' ? 'urgent' : ''} ${p.status === 'in-room' ? 'in-room' : ''} ${p.status === 'done' ? 'done' : ''}">
                         <div>
-                            <strong class="clickable-name" onclick="openPatientProfile('${p.firebaseKey}')">${p.queue}. ${safeName}</strong> ${getTypeBadge(p.type)} ${feeBadge}
+                            <strong class="clickable-name" onclick="openPatientProfile('${p.firebaseKey}')">${toArabicDigits(p.queue)}. ${safeName}</strong> ${getTypeBadge(p.type)} ${feeBadge} ${returningBadge}
                             <div style="font-size:0.85rem; color:#64748b; margin-top:4px;">
-                                📱 ${safePhone} | ${t.pAgeLabel} ${safeAge} | <b>${getStatusText(p.status)}</b>${dateTag}
+                                📱 ${toArabicDigits(safePhone)} | ${t.pAgeLabel} ${toArabicDigits(safeAge)} | <b>${getStatusText(p.status)}</b>${dateTag}
                             </div>
                         </div>
                         <div style="display:flex; gap:5px; flex-wrap:wrap;">
@@ -1240,7 +1302,7 @@
                     docList.innerHTML += `
                         <div class="patient-item ${p.type === 'urgent' ? 'urgent' : ''} ${p.status === 'in-room' ? 'in-room' : ''}">
                             <div>
-                                <strong class="clickable-name" onclick="openPatientProfile('${p.firebaseKey}')">${p.queue}. ${safeName}</strong> ${getTypeBadge(p.type)}
+                                <strong class="clickable-name" onclick="openPatientProfile('${p.firebaseKey}')">${toArabicDigits(p.queue)}. ${safeName}</strong> ${getTypeBadge(p.type)} ${returningBadge}
                                 <div style="font-size:0.8rem; color:#64748b;">${getStatusText(p.status)}${dateTag}</div>
                             </div>
                             <div style="display:flex; gap:6px;">
@@ -1254,8 +1316,59 @@
         };
 
         window.autoSetFee = function() {
+            const t = translations[currentLang];
             const type = document.getElementById('pType').value;
-            document.getElementById('pFee').value = (type === 'followup') ? 0 : 25000;
+            const windowGroup = document.getElementById('followupWindowGroup');
+            const noteEl = document.getElementById('followupFeeNote');
+
+            if (type !== 'followup') {
+                windowGroup.style.display = 'none';
+                noteEl.innerText = '';
+                document.getElementById('pFee').value = 25000;
+                return;
+            }
+
+            windowGroup.style.display = 'block';
+            const limitDays = Number(document.getElementById('pFollowupDays').value) || 7;
+            const pName = document.getElementById('pName').value.trim();
+            const pPhone = document.getElementById('pPhone').value.trim();
+            const prevVisits = getPreviousVisits(pName, pPhone, editingPatientKey);
+
+            if (prevVisits.length === 0) {
+                document.getElementById('pFee').value = 0;
+                noteEl.innerText = '';
+                return;
+            }
+
+            let latestDate = null;
+            prevVisits.forEach(v => {
+                const parsed = parseGBDate(v.date);
+                if (parsed && (!latestDate || parsed > latestDate)) {
+                    latestDate = parsed;
+                }
+            });
+
+            if (latestDate) {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                const diffDays = Math.floor((today - latestDate) / (1000 * 60 * 60 * 24));
+                if (diffDays > limitDays) {
+                    document.getElementById('pFee').value = 25000;
+                    noteEl.style.color = '#b91c1c';
+                    noteEl.innerText = t.followupExpiredMsg
+                        .replace('{days}', toArabicDigits(diffDays))
+                        .replace('{limit}', toArabicDigits(limitDays));
+                } else {
+                    document.getElementById('pFee').value = 0;
+                    noteEl.style.color = '#15803d';
+                    noteEl.innerText = t.followupValidMsg
+                        .replace('{days}', toArabicDigits(Math.max(0, diffDays)))
+                        .replace('{limit}', toArabicDigits(limitDays));
+                }
+            } else {
+                document.getElementById('pFee').value = 0;
+                noteEl.innerText = '';
+            }
         };
 
         window.savePatient = function(e) {
@@ -1268,7 +1381,8 @@
                 gender: document.getElementById('pGender').value,
                 phone: document.getElementById('pPhone').value.trim(),
                 type: document.getElementById('pType').value,
-                fee: Number(document.getElementById('pFee').value) || 0
+                fee: Number(document.getElementById('pFee').value) || 0,
+                followupDays: Number(document.getElementById('pFollowupDays').value) || 7
             };
 
             if (editingPatientKey) {
@@ -1291,6 +1405,8 @@
                 });
                 document.getElementById('patientForm').reset();
                 document.getElementById('pFee').value = 25000;
+                document.getElementById('followupWindowGroup').style.display = 'none';
+                document.getElementById('followupFeeNote').innerText = '';
                 document.getElementById('returningAlert').style.display = 'none';
                 setFilterToday();
             }
@@ -1308,6 +1424,8 @@
             document.getElementById('pGender').value = p.gender;
             document.getElementById('pPhone').value = p.phone;
             document.getElementById('pType').value = p.type;
+            document.getElementById('pFollowupDays').value = p.followupDays || 7;
+            document.getElementById('followupWindowGroup').style.display = (p.type === 'followup') ? 'block' : 'none';
             document.getElementById('pFee').value = p.fee;
             document.getElementById('returningAlert').style.display = 'none';
 
@@ -1328,6 +1446,8 @@
             editingPatientKey = null;
             document.getElementById('patientForm').reset();
             document.getElementById('pFee').value = 25000;
+            document.getElementById('followupWindowGroup').style.display = 'none';
+            document.getElementById('followupFeeNote').innerText = '';
             document.getElementById('returningAlert').style.display = 'none';
             
             document.getElementById('secFormCard').classList.remove('editing-mode');
@@ -1364,13 +1484,13 @@
             
             let visitsHtml = '';
             allVisits.forEach((v) => {
-                const feeText = Number(v.fee) > 0 ? `${Number(v.fee).toLocaleString('en-US')} ${t.currency}` : t.freeText;
+                const feeText = Number(v.fee) > 0 ? `${toArabicDigits(Number(v.fee).toLocaleString('en-US'))} ${t.currency}` : t.freeText;
                 visitsHtml += `
                     <div class="visit-card">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
                             <div>
-                                <strong>📅 ${escapeHTML(v.date)}</strong> 
-                                <span class="badge badge-status">#${escapeHTML(v.id)}</span>
+                                <strong>📅 ${toArabicDigits(escapeHTML(v.date))}</strong> 
+                                <span class="badge badge-status">#${toArabicDigits(escapeHTML(v.id))}</span>
                                 ${getTypeBadge(v.type)}
                                 <span class="badge badge-fee">${feeText}</span>
                             </div>
@@ -1386,9 +1506,9 @@
             document.getElementById('modalBody').innerHTML = `
                 <div class="profile-summary">
                     <div><strong>${t.pNameLabel}</strong><br>${escapeHTML(patient.name)}</div>
-                    <div><strong>${t.pAgeLabel}</strong><br>${escapeHTML(patient.age)}</div>
-                    <div><strong>${t.pPhoneLabel}</strong><br>${escapeHTML(patient.phone)}</div>
-                    <div><strong>${t.historyBtn}:</strong><br>${allVisits.length}</div>
+                    <div><strong>${t.pAgeLabel}</strong><br>${toArabicDigits(escapeHTML(patient.age))}</div>
+                    <div><strong>${t.pPhoneLabel}</strong><br>${toArabicDigits(escapeHTML(patient.phone))}</div>
+                    <div><strong>${t.historyBtn}:</strong><br>${toArabicDigits(allVisits.length)}</div>
                 </div>
                 ${visitsHtml}
             `;
@@ -1416,6 +1536,7 @@
         };
 
         window.selectPatientForDoctor = function(key) {
+            const t = translations[currentLang];
             patientsList.forEach(p => {
                 if (p.status === 'in-room' && p.firebaseKey !== key) {
                     update(ref(db, `clinics/${currentClinicKey}/patients/${p.firebaseKey}`), { status: 'waiting' });
@@ -1428,12 +1549,21 @@
             update(ref(db, `clinics/${currentClinicKey}/patients/${key}`), { status: 'in-room' });
             activePatientKey = key;
 
+            const prevCount = getPreviousVisits(p.name, p.phone, key).length;
+            const retBadge = document.getElementById('docReturningBadge');
+            if (prevCount > 0) {
+                retBadge.innerText = t.returningBadge.replace('{count}', toArabicDigits(prevCount));
+                retBadge.style.display = 'inline-block';
+            } else {
+                retBadge.style.display = 'none';
+            }
+
             document.getElementById('noActivePatient').style.display = 'none';
             document.getElementById('activePatientPanel').style.display = 'block';
-            document.getElementById('docPName').innerText = `${p.queue}. ${p.name}`;
+            document.getElementById('docPName').innerText = `${toArabicDigits(p.queue)}. ${p.name}`;
             document.getElementById('docPTypeBadge').innerHTML = getTypeBadge(p.type);
-            document.getElementById('docPId').innerText = `#${p.id}`;
-            document.getElementById('docPDetails').innerText = `${p.age} | ${p.phone} | ${p.date}`;
+            document.getElementById('docPId').innerText = `#${toArabicDigits(p.id)}`;
+            document.getElementById('docPDetails').innerText = `${toArabicDigits(p.age)} | ${toArabicDigits(p.phone)} | ${toArabicDigits(p.date)}`;
             document.getElementById('docHistoryBtn').onclick = () => openPatientProfile(key);
             document.getElementById('docDiagnosis').value = p.diagnosis || '';
             document.getElementById('docMeds').value = p.meds || '';
@@ -1467,8 +1597,8 @@
             document.getElementById('printClinicSub').innerText = clinicSubtitle;
 
             document.getElementById('printContent').innerHTML = `
-                <p><strong>${t.pNameLabel}</strong> ${escapeHTML(p.name)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>ID:</strong> #${escapeHTML(p.id)}</p>
-                <p><strong>${t.pAgeLabel}</strong> ${escapeHTML(p.age)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Date:</strong> ${escapeHTML(p.date)} &nbsp;&nbsp;|&nbsp;&nbsp; ${getTypeBadge(p.type)}</p>
+                <p><strong>${t.pNameLabel}</strong> ${escapeHTML(p.name)} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>ID:</strong> #${toArabicDigits(escapeHTML(p.id))}</p>
+                <p><strong>${t.pAgeLabel}</strong> ${toArabicDigits(escapeHTML(p.age))} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Date:</strong> ${toArabicDigits(escapeHTML(p.date))} &nbsp;&nbsp;|&nbsp;&nbsp; ${getTypeBadge(p.type)}</p>
                 <hr>
                 <h3>${t.diagLabel}</h3>
                 <p style="font-size:1.1rem;">${escapeHTML(diag) || '-'}</p>
@@ -1493,11 +1623,11 @@
             if (cleanPhone.startsWith('0')) cleanPhone = '964' + cleanPhone.substring(1);
             let msg = "";
             if (currentLang === 'ar') {
-                msg = `مرحباً ${p.name}،\nتم تسجيل اسمك في (${clinicDisplayName}).\n🔢 رقم الدور: ${p.queue}\n📅 التاريخ: ${p.date}\nنتمنى لك الشفاء العاجل.`;
+                msg = `مرحباً ${p.name}،\nتم تسجيل اسمك في (${clinicDisplayName}).\n🔢 رقم الدور: ${toArabicDigits(p.queue)}\n📅 التاريخ: ${toArabicDigits(p.date)}\nنتمنى لك الشفاء العاجل.`;
             } else if (currentLang === 'en') {
                 msg = `Hello ${p.name},\nYour appointment is registered at (${clinicDisplayName}).\n🔢 Queue Number: ${p.queue}\n📅 Date: ${p.date}\nWishing you good health.`;
             } else {
-                msg = `سلاڤ کاک/خاتین ${p.name}،\nناڤێ تە ل (${clinicDisplayName}) هاتە تۆمارکرن.\n🔢 ژمارا نۆبەتا تە: ${p.queue}\n📅 ڕێکەفت: ${p.date}\nهیڤیا سلامەتیێ بۆ تە دخوازین.`;
+                msg = `سلاڤ کاک/خاتین ${p.name}،\nناڤێ تە ل (${clinicDisplayName}) هاتە تۆمارکرن.\n🔢 ژمارا نۆبەتا تە: ${toArabicDigits(p.queue)}\n📅 ڕێکەفت: ${toArabicDigits(p.date)}\nهیڤیا سلامەتیێ بۆ تە دخوازین.`;
             }
             window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
         };
